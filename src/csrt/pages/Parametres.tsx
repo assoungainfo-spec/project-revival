@@ -112,32 +112,32 @@ export default function Parametres() {
         {activeTab === 'Établissement' && (
           <div className="settings-form">
             <div className="form-group">
-              <label className="form-label">Nom complet de l'établissement</label>
-              <input className="form-input" value={schoolName} onChange={(e) => setSchoolName(e.target.value)} />
+              <label htmlFor="csrt-parametres-115" className="form-label">Nom complet de l'établissement</label>
+              <input id="csrt-parametres-115" className="form-input" value={schoolName} onChange={(e) => setSchoolName(e.target.value)} />
             </div>
             <div className="form-row">
               <div className="form-group">
-                <label className="form-label">Nom abrégé</label>
-                <input className="form-input" value={shortName} onChange={(e) => setShortName(e.target.value)} />
+                <label htmlFor="csrt-parametres-120" className="form-label">Nom abrégé</label>
+                <input id="csrt-parametres-120" className="form-input" value={shortName} onChange={(e) => setShortName(e.target.value)} />
               </div>
               <div className="form-group">
-                <label className="form-label">Directeur</label>
-                <input className="form-input" value={schoolInfo.director} readOnly />
+                <label htmlFor="csrt-parametres-124" className="form-label">Directeur</label>
+                <input id="csrt-parametres-124" className="form-input" value={schoolInfo.director} readOnly />
               </div>
             </div>
             <div className="form-row">
               <div className="form-group">
-                <label className="form-label">Téléphone</label>
-                <input className="form-input" value={phone} onChange={(e) => setPhone(e.target.value)} />
+                <label htmlFor="csrt-parametres-130" className="form-label">Téléphone</label>
+                <input id="csrt-parametres-130" className="form-input" value={phone} onChange={(e) => setPhone(e.target.value)} />
               </div>
               <div className="form-group">
-                <label className="form-label">Email</label>
-                <input className="form-input" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <label htmlFor="csrt-parametres-134" className="form-label">Email</label>
+                <input id="csrt-parametres-134" className="form-input" value={email} onChange={(e) => setEmail(e.target.value)} />
               </div>
             </div>
             <div className="form-group">
-              <label className="form-label">Adresse</label>
-              <input className="form-input" value={schoolInfo.address} readOnly />
+              <label htmlFor="csrt-parametres-139" className="form-label">Adresse</label>
+              <input id="csrt-parametres-139" className="form-input" value={schoolInfo.address} readOnly />
             </div>
             <button className="send-button" onClick={() => handleQuickAction('Enregistrer')}><Save size={16} /> Enregistrer les modifications</button>
           </div>
@@ -147,27 +147,27 @@ export default function Parametres() {
           <div className="settings-form">
             <div className="form-row">
               <div className="form-group">
-                <label className="form-label">Année scolaire</label>
-                <input className="form-input" value={yearInfo.year} readOnly />
+                <label htmlFor="csrt-parametres-150" className="form-label">Année scolaire</label>
+                <input id="csrt-parametres-150" className="form-input" value={yearInfo.year} readOnly />
               </div>
               <div className="form-group">
-                <label className="form-label">Trimestre actuel</label>
-                <input className="form-input" value={yearInfo.currentTrimester} readOnly />
+                <label htmlFor="csrt-parametres-154" className="form-label">Trimestre actuel</label>
+                <input id="csrt-parametres-154" className="form-input" value={yearInfo.currentTrimester} readOnly />
               </div>
             </div>
             <div className="form-row">
               <div className="form-group">
-                <label className="form-label">Date de rentrée</label>
-                <input className="form-input" value={yearInfo.start} readOnly />
+                <label htmlFor="csrt-parametres-160" className="form-label">Date de rentrée</label>
+                <input id="csrt-parametres-160" className="form-input" value={yearInfo.start} readOnly />
               </div>
               <div className="form-group">
-                <label className="form-label">Date de fin</label>
-                <input className="form-input" value={yearInfo.end} readOnly />
+                <label htmlFor="csrt-parametres-164" className="form-label">Date de fin</label>
+                <input id="csrt-parametres-164" className="form-input" value={yearInfo.end} readOnly />
               </div>
             </div>
             <div className="form-group">
-              <label className="form-label">Nombre de trimestres</label>
-              <input className="form-input" value={String(yearInfo.trimesters)} readOnly />
+              <label htmlFor="csrt-parametres-169" className="form-label">Nombre de trimestres</label>
+              <input id="csrt-parametres-169" className="form-input" value={String(yearInfo.trimesters)} readOnly />
             </div>
           </div>
         )}
@@ -175,7 +175,7 @@ export default function Parametres() {
         {activeTab === 'Apparence' && (
           <div className="settings-form">
             <div className="form-group">
-              <label className="form-label">Thème de l'interface</label>
+              <span className="form-label">Thème de l'interface</span>
               <div className="theme-options">
                 <div className="theme-option active"><Palette size={16} /> <span>Bleu marine (défaut)</span></div>
                 <div className="theme-option"><Palette size={16} /> <span>Vert</span></div>
@@ -183,8 +183,8 @@ export default function Parametres() {
               </div>
             </div>
             <div className="form-group">
-              <label className="form-label">Langue d'affichage</label>
-              <select className="form-select" defaultValue="fr">
+              <label htmlFor="csrt-parametres-186" className="form-label">Langue d'affichage</label>
+              <select id="csrt-parametres-186" className="form-select" defaultValue="fr">
                 <option value="fr">Français</option>
                 <option value="en">English</option>
               </select>
@@ -228,8 +228,8 @@ export default function Parametres() {
               <Badge text="Activé" variant="green" />
             </div>
             <div className="form-group">
-              <label className="form-label">Durée de conservation des logs</label>
-              <select className="form-select" defaultValue="90">
+              <label htmlFor="csrt-parametres-231" className="form-label">Durée de conservation des logs</label>
+              <select id="csrt-parametres-231" className="form-select" defaultValue="90">
                 <option value="30">30 jours</option>
                 <option value="90">90 jours</option>
                 <option value="365">1 an</option>

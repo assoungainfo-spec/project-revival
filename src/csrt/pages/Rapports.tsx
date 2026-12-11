@@ -61,7 +61,7 @@ export default function Rapports() {
       { category: 'Classes actives', amount: '8 classes' },
       { category: 'Enseignants', amount: '12 actifs' },
     ];
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF(`rapport_${rapportForm.type.toLowerCase()}_${rapportForm.period}`, `Rapport ${rapportForm.type} — ${rapportForm.period}`, 'C.S.R.T. — Complexe Scolaire Renaissance Tondo', [
         { header: 'Indicateur', accessor: (r: { category: string; amount: string }) => r.category },
         { header: 'Valeur', accessor: (r: { category: string; amount: string }) => r.amount },
@@ -82,7 +82,7 @@ export default function Rapports() {
       { category: 'Élèves inscrits', amount: '1247' },
       { category: 'Taux présence moyen', amount: '91,3%' },
     ];
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('bilan_trimestriel_T1_2026_2027', 'Bilan trimestriel — T1 2026/2027', 'C.S.R.T. — Complexe Scolaire Renaissance Tondo', [
         { header: 'Indicateur', accessor: (r: { category: string; amount: string }) => r.category },
         { header: 'Valeur', accessor: (r: { category: string; amount: string }) => r.amount },
@@ -99,7 +99,7 @@ export default function Rapports() {
       { student: 'Sarah Loemba', class: '5e B', amount: '0 FCFA', status: 'en retard', days: '35 jours' },
       { student: 'Junior Nganga', class: 'CM1 A', amount: '50 000 FCFA', status: 'partiel', days: '5 jours' },
     ];
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('rapport_impayes_2026_2027', 'Rapport des impayés — 2026/2027', 'Total impayés: 4,38 M FCFA — 270 élèves concernés', [
         { header: 'Élève', accessor: (r: { student: string; class: string; amount: string; status: string; days: string }) => r.student },
         { header: 'Classe', accessor: (r: { student: string; class: string; amount: string; status: string; days: string }) => r.class },
@@ -112,7 +112,7 @@ export default function Rapports() {
   };
 
   const handleExporterPDF = () => {
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('rapports_disponibles_2026_2027', 'Rapports disponibles — 2026/2027', 'Documents générés et brouillons', [
         { header: 'Document', accessor: (r: typeof reports[0]) => r.title },
         { header: 'Type', accessor: (r: typeof reports[0]) => r.type },
@@ -229,8 +229,8 @@ export default function Rapports() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Type de rapport</label>
-            <select value={rapportForm.type} onChange={(e) => setRapportForm({ ...rapportForm, type: e.target.value })}>
+            <label htmlFor="csrt-rapports-232">Type de rapport</label>
+            <select id="csrt-rapports-232" value={rapportForm.type} onChange={(e) => setRapportForm({ ...rapportForm, type: e.target.value })}>
               <option>Financier</option>
               <option>Trimestriel</option>
               <option>Recouvrement</option>
@@ -239,8 +239,8 @@ export default function Rapports() {
             </select>
           </div>
           <div className="modal-field full">
-            <label>Période</label>
-            <select value={rapportForm.period} onChange={(e) => setRapportForm({ ...rapportForm, period: e.target.value })}>
+            <label htmlFor="csrt-rapports-242">Période</label>
+            <select id="csrt-rapports-242" value={rapportForm.period} onChange={(e) => setRapportForm({ ...rapportForm, period: e.target.value })}>
               <option>T1 2026-2027</option>
               <option>T2 2026-2027</option>
               <option>T3 2026-2027</option>

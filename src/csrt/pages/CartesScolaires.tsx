@@ -93,7 +93,7 @@ export default function CartesScolaires() {
   };
 
   const handleExportPDF = () => {
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('cartes_scolaires_2026_2027', 'Cartes scolaires — 2026/2027', 'Cartes d\'identité scolaires', [
         { header: 'Matricule', accessor: (c: CardData) => c.id },
         { header: 'Nom', accessor: (c: CardData) => c.name },
@@ -227,8 +227,8 @@ export default function CartesScolaires() {
       </SectionCard>
 
       {preview && (
-        <div className="modal-overlay" onClick={() => setPreview(null)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '480px' }}>
+        <div className="modal-overlay" role="presentation" onClick={(e) => { if (e.target === e.currentTarget) setPreview(null); }}>
+          <div className="modal-card" style={{ maxWidth: '480px' }}>
             <div className="modal-header">
               <div>
                 <h3>Aperçu de la carte scolaire</h3>

@@ -6,6 +6,10 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 };
 
+function isInstallPromptEvent(e: Event): e is BeforeInstallPromptEvent {
+  return 'prompt' in e && typeof Reflect.get(e, 'prompt') === 'function';
+}
+
 export function InstallPrompt() {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [show, setShow] = useState(false);
@@ -14,7 +18,7 @@ export function InstallPrompt() {
   useEffect(() => {
     const handler = (e: Event) => {
       e.preventDefault();
-      setDeferred(e as BeforeInstallPromptEvent);
+      if (isInstallPromptEvent(e)) setDeferred(e);
       const dismissed = localStorage.getItem('pwa-install-dismissed');
       if (!dismissed) setShow(true);
     };
@@ -27,7 +31,7 @@ export function InstallPrompt() {
     window.addEventListener('appinstalled', installedHandler);
 
     const standalone = window.matchMedia('(display-mode: standalone)').matches ||
-      (navigator as unknown as { standalone?: boolean }).standalone === true;
+      Reflect.get(navigator, 'standalone') === true;
     if (standalone) setInstalled(true);
 
     return () => {

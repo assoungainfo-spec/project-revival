@@ -10,7 +10,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { PageHeader, StatCard, SectionCard, Badge, Sparkline, Modal } from '@/csrt/components/shared';
+import { PageHeader, StatCard, SectionCard, Sparkline, Modal } from '@/csrt/components/shared';
 
 type Slot = {
   time: string;
@@ -21,7 +21,6 @@ type Slot = {
 };
 
 const days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi'];
-const timeSlots = ['08:00', '10:00', '12:00', '14:00', '16:00'];
 
 const schedules: Record<string, Slot[]> = {
   'Lundi': [
@@ -92,7 +91,7 @@ export default function EmploiDuTemps() {
     const rows = days.flatMap((day) =>
       (schedules[day] ?? []).map((slot) => ({ day, time: slot.time, subject: slot.subject, teacher: slot.teacher, room: slot.room }))
     );
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('emploi_du_temps_2026_2027', 'Emploi du temps — 2026/2027', `Classe: ${activeClass}`, [
         { header: 'Jour', accessor: (r: { day: string; time: string; subject: string; teacher: string; room: string }) => r.day },
         { header: 'Heure', accessor: (r: { day: string; time: string; subject: string; teacher: string; room: string }) => r.time },
@@ -211,32 +210,32 @@ export default function EmploiDuTemps() {
       >
         <div className="modal-form-grid">
           <div className="modal-field">
-            <label>Classe</label>
-            <select value={emploiForm.className} onChange={(e) => setEmploiForm({ ...emploiForm, className: e.target.value })}>
+            <label htmlFor="csrt-emploidutemps-214">Classe</label>
+            <select id="csrt-emploidutemps-214" value={emploiForm.className} onChange={(e) => setEmploiForm({ ...emploiForm, className: e.target.value })}>
               {classFilters.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
           <div className="modal-field">
-            <label>Jour</label>
-            <select value={emploiForm.day} onChange={(e) => setEmploiForm({ ...emploiForm, day: e.target.value })}>
+            <label htmlFor="csrt-emploidutemps-220">Jour</label>
+            <select id="csrt-emploidutemps-220" value={emploiForm.day} onChange={(e) => setEmploiForm({ ...emploiForm, day: e.target.value })}>
               {days.map((d) => <option key={d} value={d}>{d}</option>)}
             </select>
           </div>
           <div className="modal-field">
-            <label>Heure</label>
-            <input type="text" value={emploiForm.time} onChange={(e) => setEmploiForm({ ...emploiForm, time: e.target.value })} placeholder="ex: 08:00" />
+            <label htmlFor="csrt-emploidutemps-226">Heure</label>
+            <input id="csrt-emploidutemps-226" type="text" value={emploiForm.time} onChange={(e) => setEmploiForm({ ...emploiForm, time: e.target.value })} placeholder="ex: 08:00" />
           </div>
           <div className="modal-field">
-            <label>Salle</label>
-            <input type="text" value={emploiForm.room} onChange={(e) => setEmploiForm({ ...emploiForm, room: e.target.value })} placeholder="ex: Salle 12" />
+            <label htmlFor="csrt-emploidutemps-230">Salle</label>
+            <input id="csrt-emploidutemps-230" type="text" value={emploiForm.room} onChange={(e) => setEmploiForm({ ...emploiForm, room: e.target.value })} placeholder="ex: Salle 12" />
           </div>
           <div className="modal-field full">
-            <label>Matière</label>
-            <input type="text" value={emploiForm.subject} onChange={(e) => setEmploiForm({ ...emploiForm, subject: e.target.value })} placeholder="ex: Mathématiques" />
+            <label htmlFor="csrt-emploidutemps-234">Matière</label>
+            <input id="csrt-emploidutemps-234" type="text" value={emploiForm.subject} onChange={(e) => setEmploiForm({ ...emploiForm, subject: e.target.value })} placeholder="ex: Mathématiques" />
           </div>
           <div className="modal-field full">
-            <label>Enseignant</label>
-            <input type="text" value={emploiForm.teacher} onChange={(e) => setEmploiForm({ ...emploiForm, teacher: e.target.value })} placeholder="ex: M. Malonga" />
+            <label htmlFor="csrt-emploidutemps-238">Enseignant</label>
+            <input id="csrt-emploidutemps-238" type="text" value={emploiForm.teacher} onChange={(e) => setEmploiForm({ ...emploiForm, teacher: e.target.value })} placeholder="ex: M. Malonga" />
           </div>
         </div>
       </Modal>

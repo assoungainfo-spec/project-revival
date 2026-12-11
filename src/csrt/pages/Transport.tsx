@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import {
-  AlertTriangle,
   Bus,
   CheckCircle,
   Clock3,
@@ -60,7 +59,7 @@ export default function Transport() {
   }, [toast]);
 
   const handleExport = () => {
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('transport_2026_2027', 'Transport scolaire — 2026/2027', 'Itinéraires et flotte de bus', [
         { header: 'Itinéraire', accessor: (r: typeof routes[0]) => r.name },
         { header: 'Arrêts', accessor: (r: typeof routes[0]) => r.stops },
@@ -229,24 +228,24 @@ export default function Transport() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Nom de l'itinéraire *</label>
-            <input type="text" value={itineraireForm.name} onChange={(e) => setItineraireForm({ ...itineraireForm, name: e.target.value })} placeholder="ex: Tondo Centre" autoFocus />
+            <label htmlFor="csrt-transport-232">Nom de l'itinéraire *</label>
+            <input id="csrt-transport-232" type="text" value={itineraireForm.name} onChange={(e) => setItineraireForm({ ...itineraireForm, name: e.target.value })} placeholder="ex: Tondo Centre" autoFocus />
           </div>
           <div className="modal-field">
-            <label>Nombre d'arrêts</label>
-            <input type="number" value={itineraireForm.stops} onChange={(e) => setItineraireForm({ ...itineraireForm, stops: e.target.value })} placeholder="ex: 8" />
+            <label htmlFor="csrt-transport-236">Nombre d'arrêts</label>
+            <input id="csrt-transport-236" type="number" value={itineraireForm.stops} onChange={(e) => setItineraireForm({ ...itineraireForm, stops: e.target.value })} placeholder="ex: 8" />
           </div>
           <div className="modal-field">
-            <label>Heure de départ</label>
-            <input type="text" value={itineraireForm.time} onChange={(e) => setItineraireForm({ ...itineraireForm, time: e.target.value })} placeholder="ex: 06:30" />
+            <label htmlFor="csrt-transport-240">Heure de départ</label>
+            <input id="csrt-transport-240" type="text" value={itineraireForm.time} onChange={(e) => setItineraireForm({ ...itineraireForm, time: e.target.value })} placeholder="ex: 06:30" />
           </div>
           <div className="modal-field full">
-            <label>Chauffeur *</label>
-            <input type="text" value={itineraireForm.driver} onChange={(e) => setItineraireForm({ ...itineraireForm, driver: e.target.value })} placeholder="ex: Joseph Mboussi" />
+            <label htmlFor="csrt-transport-244">Chauffeur *</label>
+            <input id="csrt-transport-244" type="text" value={itineraireForm.driver} onChange={(e) => setItineraireForm({ ...itineraireForm, driver: e.target.value })} placeholder="ex: Joseph Mboussi" />
           </div>
           <div className="modal-field full">
-            <label>Bus assigné</label>
-            <select value={itineraireForm.bus} onChange={(e) => setItineraireForm({ ...itineraireForm, bus: e.target.value })}>
+            <label htmlFor="csrt-transport-248">Bus assigné</label>
+            <select id="csrt-transport-248" value={itineraireForm.bus} onChange={(e) => setItineraireForm({ ...itineraireForm, bus: e.target.value })}>
               <option value="">Sélectionner un bus...</option>
               {buses.filter((b) => b.status === 'en service').map((b) => <option key={b.plate} value={`${b.name} · ${b.plate}`}>{b.name} · {b.plate}</option>)}
             </select>
@@ -270,15 +269,15 @@ export default function Transport() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Itinéraire</label>
-            <select value={assignForm.route} onChange={(e) => setAssignForm({ ...assignForm, route: e.target.value })}>
+            <label htmlFor="csrt-transport-273">Itinéraire</label>
+            <select id="csrt-transport-273" value={assignForm.route} onChange={(e) => setAssignForm({ ...assignForm, route: e.target.value })}>
               <option value="">Sélectionner un itinéraire...</option>
               {routes.map((r) => <option key={r.name} value={r.name}>{r.name}</option>)}
             </select>
           </div>
           <div className="modal-field full">
-            <label>Bus disponible</label>
-            <select value={assignForm.bus} onChange={(e) => setAssignForm({ ...assignForm, bus: e.target.value })}>
+            <label htmlFor="csrt-transport-280">Bus disponible</label>
+            <select id="csrt-transport-280" value={assignForm.bus} onChange={(e) => setAssignForm({ ...assignForm, bus: e.target.value })}>
               <option value="">Sélectionner un bus...</option>
               {buses.filter((b) => b.status === 'en service').map((b) => <option key={b.plate} value={b.name}>{b.name} · {b.plate}</option>)}
             </select>
@@ -302,15 +301,15 @@ export default function Transport() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Bus concerné</label>
-            <select value={maintenanceForm.bus} onChange={(e) => setMaintenanceForm({ ...maintenanceForm, bus: e.target.value })}>
+            <label htmlFor="csrt-transport-305">Bus concerné</label>
+            <select id="csrt-transport-305" value={maintenanceForm.bus} onChange={(e) => setMaintenanceForm({ ...maintenanceForm, bus: e.target.value })}>
               <option value="">Sélectionner un bus...</option>
               {buses.map((b) => <option key={b.plate} value={b.name}>{b.name} · {b.plate}</option>)}
             </select>
           </div>
           <div className="modal-field">
-            <label>Type d'entretien</label>
-            <select value={maintenanceForm.type} onChange={(e) => setMaintenanceForm({ ...maintenanceForm, type: e.target.value })}>
+            <label htmlFor="csrt-transport-312">Type d'entretien</label>
+            <select id="csrt-transport-312" value={maintenanceForm.type} onChange={(e) => setMaintenanceForm({ ...maintenanceForm, type: e.target.value })}>
               <option>Contrôle technique</option>
               <option>Vidange</option>
               <option>Réparation</option>
@@ -319,8 +318,8 @@ export default function Transport() {
             </select>
           </div>
           <div className="modal-field">
-            <label>Date prévue</label>
-            <input type="date" value={maintenanceForm.date} onChange={(e) => setMaintenanceForm({ ...maintenanceForm, date: e.target.value })} />
+            <label htmlFor="csrt-transport-322">Date prévue</label>
+            <input id="csrt-transport-322" type="date" value={maintenanceForm.date} onChange={(e) => setMaintenanceForm({ ...maintenanceForm, date: e.target.value })} />
           </div>
         </div>
       </Modal>

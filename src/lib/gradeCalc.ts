@@ -59,7 +59,7 @@ export function calculateStudentResult(student: Student, allStudents: Student[])
     const tc = subs.reduce((sum, sub) => sum + sub.coefficient, 0);
     return tp / tc;
   });
-  const sorted = [...allAverages].sort((a, b) => b - a);
+  const sorted = allAverages.toSorted((a, b) => b - a);
   const rank = sorted.findIndex((a) => Math.abs(a - weightedAverage) < 0.001) + 1;
 
   return {

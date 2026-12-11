@@ -1,12 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  AlertTriangle,
   CheckCircle,
   ClipboardCheck,
   Clock3,
   Download,
   FileText,
-  Pencil,
   Printer,
   Trash2,
   UserPlus,
@@ -126,7 +124,7 @@ export default function Inscriptions() {
   };
 
   const handleExport = () => {
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('inscriptions_2026_2027', 'Inscriptions scolaires 2026/2027', 'Demandes d\'admission', [
         { header: 'N°', accessor: (i: Inscription) => i.id },
         { header: 'Nom', accessor: (i: Inscription) => `${i.firstName} ${i.lastName}` },
@@ -355,8 +353,8 @@ export default function Inscriptions() {
 
       {/* New inscription modal */}
       {modalOpen && (
-        <div className="modal-overlay" onClick={() => setModalOpen(false)}>
-          <div className="modal-card" style={{ maxWidth: '640px' }} onClick={(e) => e.stopPropagation()}>
+        <div className="modal-overlay" role="presentation" onClick={(e) => { if (e.target === e.currentTarget) setModalOpen(false); }}>
+          <div className="modal-card" style={{ maxWidth: '640px' }}>
             <div className="modal-header">
               <div>
                 <h3>Fiche d'inscription scolaire — 2026/2027</h3>
@@ -372,45 +370,45 @@ export default function Inscriptions() {
                   <div className="form-section-title">Informations de l'élève</div>
                   <div className="form-row">
                     <div className="form-group">
-                      <label className="form-label">Prénom *</label>
-                      <input className="form-input" value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} placeholder="Ex: Grâce" autoFocus />
+                      <label htmlFor="csrt-inscriptions-375" className="form-label">Prénom *</label>
+                      <input id="csrt-inscriptions-375" className="form-input" value={form.firstName} onChange={(e) => setForm({ ...form, firstName: e.target.value })} placeholder="Ex: Grâce" autoFocus />
                     </div>
                     <div className="form-group">
-                      <label className="form-label">Nom *</label>
-                      <input className="form-input" value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} placeholder="Ex: Mavoungou" />
-                    </div>
-                  </div>
-                  <div className="form-row">
-                    <div className="form-group">
-                      <label className="form-label">Date de naissance</label>
-                      <input className="form-input" value={form.birthDate} onChange={(e) => setForm({ ...form, birthDate: e.target.value })} placeholder="JJ/MM/AAAA" />
-                    </div>
-                    <div className="form-group">
-                      <label className="form-label">Lieu de naissance</label>
-                      <input className="form-input" value={form.birthPlace} onChange={(e) => setForm({ ...form, birthPlace: e.target.value })} placeholder="Ex: Pointe-Noire" />
+                      <label htmlFor="csrt-inscriptions-379" className="form-label">Nom *</label>
+                      <input id="csrt-inscriptions-379" className="form-input" value={form.lastName} onChange={(e) => setForm({ ...form, lastName: e.target.value })} placeholder="Ex: Mavoungou" />
                     </div>
                   </div>
                   <div className="form-row">
                     <div className="form-group">
-                      <label className="form-label">Sexe</label>
-                      <select className="form-select" value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value as 'M' | 'F' })}>
+                      <label htmlFor="csrt-inscriptions-385" className="form-label">Date de naissance</label>
+                      <input id="csrt-inscriptions-385" className="form-input" value={form.birthDate} onChange={(e) => setForm({ ...form, birthDate: e.target.value })} placeholder="JJ/MM/AAAA" />
+                    </div>
+                    <div className="form-group">
+                      <label htmlFor="csrt-inscriptions-389" className="form-label">Lieu de naissance</label>
+                      <input id="csrt-inscriptions-389" className="form-input" value={form.birthPlace} onChange={(e) => setForm({ ...form, birthPlace: e.target.value })} placeholder="Ex: Pointe-Noire" />
+                    </div>
+                  </div>
+                  <div className="form-row">
+                    <div className="form-group">
+                      <label htmlFor="csrt-inscriptions-395" className="form-label">Sexe</label>
+                      <select id="csrt-inscriptions-395" className="form-select" value={form.gender} onChange={(e) => setForm({ ...form, gender: e.target.value === 'F' ? 'F' : 'M' })}>
                         <option value="M">Masculin</option>
                         <option value="F">Féminin</option>
                       </select>
                     </div>
                     <div className="form-group">
-                      <label className="form-label">Nationalité</label>
-                      <input className="form-input" value={form.nationality} onChange={(e) => setForm({ ...form, nationality: e.target.value })} placeholder="Ex: Congolaise" />
+                      <label htmlFor="csrt-inscriptions-402" className="form-label">Nationalité</label>
+                      <input id="csrt-inscriptions-402" className="form-input" value={form.nationality} onChange={(e) => setForm({ ...form, nationality: e.target.value })} placeholder="Ex: Congolaise" />
                     </div>
                   </div>
                   <div className="form-row">
                     <div className="form-group">
-                      <label className="form-label">Ancien établissement</label>
-                      <input className="form-input" value={form.previousSchool} onChange={(e) => setForm({ ...form, previousSchool: e.target.value })} placeholder="Ex: École Tchiali (si applicable)" />
+                      <label htmlFor="csrt-inscriptions-408" className="form-label">Ancien établissement</label>
+                      <input id="csrt-inscriptions-408" className="form-input" value={form.previousSchool} onChange={(e) => setForm({ ...form, previousSchool: e.target.value })} placeholder="Ex: École Tchiali (si applicable)" />
                     </div>
                     <div className="form-group">
-                      <label className="form-label">Classe demandée *</label>
-                      <select className="form-select" value={form.classRequested} onChange={(e) => setForm({ ...form, classRequested: e.target.value })}>
+                      <label htmlFor="csrt-inscriptions-412" className="form-label">Classe demandée *</label>
+                      <select id="csrt-inscriptions-412" className="form-select" value={form.classRequested} onChange={(e) => setForm({ ...form, classRequested: e.target.value })}>
                         {classOptions.map((c) => <option key={c} value={c}>{c}</option>)}
                       </select>
                     </div>
@@ -419,29 +417,29 @@ export default function Inscriptions() {
                   <div className="form-section-title">Parent / Tuteur</div>
                   <div className="form-row">
                     <div className="form-group">
-                      <label className="form-label">Nom du parent *</label>
-                      <input className="form-input" value={form.parentName} onChange={(e) => setForm({ ...form, parentName: e.target.value })} placeholder="Ex: Mme Mavoungou" />
+                      <label htmlFor="csrt-inscriptions-422" className="form-label">Nom du parent *</label>
+                      <input id="csrt-inscriptions-422" className="form-input" value={form.parentName} onChange={(e) => setForm({ ...form, parentName: e.target.value })} placeholder="Ex: Mme Mavoungou" />
                     </div>
                     <div className="form-group">
-                      <label className="form-label">Lien de parenté</label>
-                      <select className="form-select" value={form.parentRelation} onChange={(e) => setForm({ ...form, parentRelation: e.target.value })}>
+                      <label htmlFor="csrt-inscriptions-426" className="form-label">Lien de parenté</label>
+                      <select id="csrt-inscriptions-426" className="form-select" value={form.parentRelation} onChange={(e) => setForm({ ...form, parentRelation: e.target.value })}>
                         {relationOptions.map((r) => <option key={r} value={r}>{r}</option>)}
                       </select>
                     </div>
                   </div>
                   <div className="form-row">
                     <div className="form-group">
-                      <label className="form-label">Profession</label>
-                      <input className="form-input" value={form.parentProfession} onChange={(e) => setForm({ ...form, parentProfession: e.target.value })} placeholder="Ex: Commerçante" />
+                      <label htmlFor="csrt-inscriptions-434" className="form-label">Profession</label>
+                      <input id="csrt-inscriptions-434" className="form-input" value={form.parentProfession} onChange={(e) => setForm({ ...form, parentProfession: e.target.value })} placeholder="Ex: Commerçante" />
                     </div>
                     <div className="form-group">
-                      <label className="form-label">Téléphone</label>
-                      <input className="form-input" value={form.parentPhone} onChange={(e) => setForm({ ...form, parentPhone: e.target.value })} placeholder="+242 06 ..." />
+                      <label htmlFor="csrt-inscriptions-438" className="form-label">Téléphone</label>
+                      <input id="csrt-inscriptions-438" className="form-input" value={form.parentPhone} onChange={(e) => setForm({ ...form, parentPhone: e.target.value })} placeholder="+242 06 ..." />
                     </div>
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Adresse</label>
-                    <input className="form-input" value={form.parentAddress} onChange={(e) => setForm({ ...form, parentAddress: e.target.value })} placeholder="Ex: Arrondissement 4 Tondo" />
+                    <label htmlFor="csrt-inscriptions-443" className="form-label">Adresse</label>
+                    <input id="csrt-inscriptions-443" className="form-input" value={form.parentAddress} onChange={(e) => setForm({ ...form, parentAddress: e.target.value })} placeholder="Ex: Arrondissement 4 Tondo" />
                   </div>
 
                   <div className="form-section-title">Pièces jointes</div>
@@ -474,8 +472,8 @@ export default function Inscriptions() {
 
       {/* Detail modal */}
       {detail && (
-        <div className="modal-overlay" onClick={() => setDetail(null)}>
-          <div className="modal-card" style={{ maxWidth: '600px' }} onClick={(e) => e.stopPropagation()}>
+        <div className="modal-overlay" role="presentation" onClick={(e) => { if (e.target === e.currentTarget) setDetail(null); }}>
+          <div className="modal-card" style={{ maxWidth: '600px' }}>
             <div className="modal-header">
               <div>
                 <h3>Fiche d'inscription — {detail.id}</h3>

@@ -11,7 +11,6 @@ import {
   Plus,
   Search,
   Upload,
-  Users,
   X,
   Zap,
 } from 'lucide-react';
@@ -70,7 +69,7 @@ export default function Documents() {
   });
 
   const handleExport = () => {
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('documents_2026_2027', 'Documents — 2026/2027', 'Bibliothèque de documents', [
         { header: 'Document', accessor: (d: Doc) => d.name },
         { header: 'Catégorie', accessor: (d: Doc) => d.category },
@@ -206,8 +205,8 @@ export default function Documents() {
                   <td><span style={{ fontSize: 12, color: 'var(--gray-400)' }}>{formatDate(tpl.modified)}</span></td>
                   <td>
                     <div className="row-actions">
-                      <button className="action-btn approve" title="Aperçu" onClick={() => allStudents[0] && openPreview(allStudents[0], tpl.name)}><Eye size={14} /></button>
-                      <button className="action-btn" title="Utiliser" style={{ background: 'rgba(37,99,235,.08)', color: '#2563eb' }} onClick={() => allStudents[0] && openPreview(allStudents[0], tpl.name)}><Zap size={14} /></button>
+                      <button className="action-btn approve" title="Aperçu" onClick={() => { if (allStudents[0]) openPreview(allStudents[0], tpl.name); }}><Eye size={14} /></button>
+                      <button className="action-btn" title="Utiliser" style={{ background: 'rgba(37,99,235,.08)', color: '#2563eb' }} onClick={() => { if (allStudents[0]) openPreview(allStudents[0], tpl.name); }}><Zap size={14} /></button>
                     </div>
                   </td>
                 </tr>
@@ -288,8 +287,8 @@ export default function Documents() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Fichier (PDF, DOCX, XLSX, PPTX, JPG, PNG)</label>
-            <input
+            <label htmlFor="csrt-documents-291">Fichier (PDF, DOCX, XLSX, PPTX, JPG, PNG)</label>
+            <input id="csrt-documents-291"
               ref={fileInputRef}
               type="file"
               accept=".pdf,.docx,.xlsx,.pptx,.jpg,.jpeg,.png"
@@ -324,17 +323,17 @@ export default function Documents() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Nom du modèle *</label>
-            <input type="text" value={newDocForm.name} onChange={(e) => setNewDocForm({ ...newDocForm, name: e.target.value })} placeholder="ex: Certificat de scolarité" autoFocus />
+            <label htmlFor="csrt-documents-327">Nom du modèle *</label>
+            <input id="csrt-documents-327" type="text" value={newDocForm.name} onChange={(e) => setNewDocForm({ ...newDocForm, name: e.target.value })} placeholder="ex: Certificat de scolarité" autoFocus />
           </div>
           <div className="modal-field full">
-            <label>Type</label>
-            <select value={newDocForm.category} onChange={(e) => setNewDocForm({ ...newDocForm, category: e.target.value })}>
+            <label htmlFor="csrt-documents-331">Type</label>
+            <select id="csrt-documents-331" value={newDocForm.category} onChange={(e) => setNewDocForm({ ...newDocForm, category: e.target.value })}>
               {categories.filter((c) => c !== 'Tous').map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
           <div className="modal-field full">
-            <label>Champs dynamiques disponibles</label>
+            <span className="modal-field-label">Champs dynamiques disponibles</span>
             <div className="demo-field-chips">
               {['{{NOM_ELEVE}}', '{{PRENOM_ELEVE}}', '{{MATRICULE}}', '{{CLASSE}}', '{{ANNEE_SCOLAIRE}}', '{{MOYENNE}}', '{{POURCENTAGE}}', '{{RANG}}', '{{NOM_PARENT}}', '{{TELEPHONE_PARENT}}', '{{DATE}}', '{{NOM_ECOLE}}', '{{LOGO_ECOLE}}'].map((f) => (
                 <span key={f} className="demo-field-chip">{f}</span>
@@ -397,7 +396,7 @@ export default function Documents() {
                 </div>
               </div>
               <div className="row-actions">
-                <button className="action-btn approve" title="Aperçu" onClick={() => { setShowTemplateModal(false); allStudents[0] && openPreview(allStudents[0], tpl.name); }}><Eye size={14} /></button>
+                <button className="action-btn approve" title="Aperçu" onClick={() => { setShowTemplateModal(false); if (allStudents[0]) openPreview(allStudents[0], tpl.name); }}><Eye size={14} /></button>
               </div>
             </div>
           ))}
@@ -420,14 +419,14 @@ export default function Documents() {
       >
         <div className="modal-form-grid">
           <div className="modal-field">
-            <label>Classe</label>
-            <select defaultValue="6e A">
+            <label htmlFor="csrt-documents-423">Classe</label>
+            <select id="csrt-documents-423" defaultValue="6e A">
               {schoolClasses.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
           <div className="modal-field">
-            <label>Type de document</label>
-            <select defaultValue="Certificat de scolarité">
+            <label htmlFor="csrt-documents-429">Type de document</label>
+            <select id="csrt-documents-429" defaultValue="Certificat de scolarité">
               <option>Certificat de scolarité</option>
               <option>Bulletin de notes</option>
               <option>Reçu de paiement</option>
@@ -435,8 +434,8 @@ export default function Documents() {
             </select>
           </div>
           <div className="modal-field full">
-            <label>Format de sortie</label>
-            <select>
+            <label htmlFor="csrt-documents-438">Format de sortie</label>
+            <select id="csrt-documents-438">
               <option>PDF regroupé (un seul fichier)</option>
               <option>Fichiers séparés (un PDF par élève)</option>
             </select>

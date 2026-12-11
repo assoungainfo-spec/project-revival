@@ -14,11 +14,18 @@ import {
 import { PageHeader, StatCard, SectionCard, Badge, Sparkline, Modal, DonutChart, AreaChart } from '@/csrt/components/shared';
 import { ExportButton } from '@/csrt/components/ExportButton';
 import { students as allStudents, schoolClasses, type Student } from '@/lib/schoolData';
-import { calculateStudentResult, calculateSubjectAverage, formatDate, type StudentResult } from '@/lib/gradeCalc';
+import { calculateStudentResult, type StudentResult } from '@/lib/gradeCalc';
 
 type Toast = { message: string; type: 'success' | 'error' | 'info' } | null;
 
 type StudentWithResult = { student: Student; result: StudentResult };
+
+function statusBadge(result: StudentResult) {
+  if (result.percentage >= 80) return <Badge text="Excellent" variant="green" />;
+  if (result.percentage >= 60) return <Badge text="Bien" variant="blue" />;
+  if (result.successRate) return <Badge text="Passable" variant="gold" />;
+  return <Badge text="Insuffisant" variant="red" />;
+}
 
 export default function Notes() {
   const [filter, setFilter] = useState('Toutes');
@@ -49,7 +56,7 @@ export default function Notes() {
   }, [filter, allResults]);
 
   const sortedByRank = useMemo(() =>
-    [...allResults].sort((a, b) => b.result.generalAverage - a.result.generalAverage),
+    allResults.toSorted((a, b) => b.result.generalAverage - a.result.generalAverage),
   [allResults]);
 
   const excellentCount = allResults.filter((r) => r.result.percentage >= 80).length;
@@ -60,15 +67,9 @@ export default function Notes() {
 
   const subjects = ['Mathématiques', 'Français', 'Histoire-Géo', 'Sciences (SVT)', 'Anglais', 'EPS', 'Informatique'];
 
-  const statusBadge = (result: StudentResult) => {
-    if (result.percentage >= 80) return <Badge text="Excellent" variant="green" />;
-    if (result.percentage >= 60) return <Badge text="Bien" variant="blue" />;
-    if (result.successRate) return <Badge text="Passable" variant="gold" />;
-    return <Badge text="Insuffisant" variant="red" />;
-  };
 
   const handleExport = () => {
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('notes_T1_2026_2027', 'Notes & Bulletins — T1 2026/2027', 'Classement général', [
         { header: 'Rang', accessor: (r: StudentWithResult) => r.result.rank },
         { header: 'Élève', accessor: (r: StudentWithResult) => `${r.student.firstName} ${r.student.lastName}` },
@@ -359,21 +360,21 @@ export default function Notes() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Élève</label>
-            <select value={saisieForm.student} onChange={(e) => setSaisieForm({ ...saisieForm, student: e.target.value })}>
+            <label htmlFor="csrt-notes-362">Élève</label>
+            <select id="csrt-notes-362" value={saisieForm.student} onChange={(e) => setSaisieForm({ ...saisieForm, student: e.target.value })}>
               <option value="">Sélectionner un élève...</option>
               {allStudents.map((s) => <option key={s.id} value={`${s.firstName} ${s.lastName}`}>{s.firstName} {s.lastName} — {s.className}</option>)}
             </select>
           </div>
           <div className="modal-field">
-            <label>Matière</label>
-            <select value={saisieForm.subject} onChange={(e) => setSaisieForm({ ...saisieForm, subject: e.target.value })}>
+            <label htmlFor="csrt-notes-369">Matière</label>
+            <select id="csrt-notes-369" value={saisieForm.subject} onChange={(e) => setSaisieForm({ ...saisieForm, subject: e.target.value })}>
               {subjects.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
           <div className="modal-field">
-            <label>Note /20</label>
-            <input
+            <label htmlFor="csrt-notes-375">Note /20</label>
+            <input id="csrt-notes-375"
               type="number"
               min={0}
               max={20}
@@ -543,37 +544,37 @@ export default function Notes() {
       >
         <div className="modal-form-grid">
           <div className="modal-field">
-            <label>Note maximale</label>
-            <select defaultValue="20">
+            <label htmlFor="csrt-notes-546">Note maximale</label>
+            <select id="csrt-notes-546" defaultValue="20">
               <option>10</option><option>20</option><option>100</option>
             </select>
           </div>
           <div className="modal-field">
-            <label>Seuil de réussite</label>
-            <input type="number" defaultValue={10} min={0} max={20} />
+            <label htmlFor="csrt-notes-552">Seuil de réussite</label>
+            <input id="csrt-notes-552" type="number" defaultValue={10} min={0} max={20} />
           </div>
           <div className="modal-field">
-            <label>Pondération compositions</label>
-            <select defaultValue="2">
+            <label htmlFor="csrt-notes-556">Pondération compositions</label>
+            <select id="csrt-notes-556" defaultValue="2">
               <option>1 (égal aux devoirs)</option><option>2 (double)</option><option>3 (triple)</option>
             </select>
           </div>
           <div className="modal-field">
-            <label>Période</label>
-            <select defaultValue="Trimestre">
+            <label htmlFor="csrt-notes-562">Période</label>
+            <select id="csrt-notes-562" defaultValue="Trimestre">
               <option>Trimestre</option><option>Semestre</option>
             </select>
           </div>
           <div className="modal-field full">
-            <label>Méthode de classement</label>
-            <select>
+            <label htmlFor="csrt-notes-568">Méthode de classement</label>
+            <select id="csrt-notes-568">
               <option>Par moyenne décroissante</option>
               <option>Par pourcentage décroissant</option>
             </select>
           </div>
           <div className="modal-field full">
-            <label>Seuil « Félicitations »</label>
-            <input type="number" defaultValue={15} min={0} max={20} step={0.5} />
+            <label htmlFor="csrt-notes-575">Seuil « Félicitations »</label>
+            <input id="csrt-notes-575" type="number" defaultValue={15} min={0} max={20} step={0.5} />
           </div>
         </div>
       </Modal>

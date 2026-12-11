@@ -105,8 +105,8 @@ export function Modal({ open, onClose, title, subtitle, children, footer, width 
 }) {
   if (!open) return null;
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-dialog" style={{ maxWidth: width }} onClick={(e) => e.stopPropagation()}>
+    <div className="modal-overlay" role="presentation" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="modal-dialog" style={{ maxWidth: width }}>
         <div className="modal-header">
           <div>
             <h3>{title}</h3>
@@ -194,12 +194,13 @@ export function DonutChart({ segments, size = 160 }: {
   const cy = size / 2;
   const r = size / 2 - 12;
   const innerR = r * 0.62;
-  let cumulativeAngle = -Math.PI / 2;
-  const arcs = segments.map((seg) => {
+  const startAngles = segments.map((_, i) =>
+    -Math.PI / 2 + segments.slice(0, i).reduce((sum, s) => sum + (s.value / total) * Math.PI * 2, 0),
+  );
+  const arcs = segments.map((seg, i) => {
     const angle = (seg.value / total) * Math.PI * 2;
-    const startAngle = cumulativeAngle;
-    const endAngle = cumulativeAngle + angle;
-    cumulativeAngle = endAngle;
+    const startAngle = startAngles[i] ?? -Math.PI / 2;
+    const endAngle = startAngle + angle;
     const x1 = cx + r * Math.cos(startAngle);
     const y1 = cy + r * Math.sin(startAngle);
     const x2 = cx + r * Math.cos(endAngle);

@@ -31,7 +31,7 @@ export function ExportButton<T>({
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+      if (ref.current && e.target instanceof Node && !ref.current.contains(e.target)) setOpen(false);
     };
     document.addEventListener('mousedown', handler);
     return () => document.removeEventListener('mousedown', handler);
@@ -39,17 +39,17 @@ export function ExportButton<T>({
 
   const handlePDF = () => {
     setOpen(false);
-    import('@/lib/export').then(({ exportPDF }) => exportPDF(filename, title, subtitle, columns, rows));
+    void import('@/lib/export').then(({ exportPDF }) => exportPDF(filename, title, subtitle, columns, rows));
   };
 
   const handleExcel = () => {
     setOpen(false);
-    import('@/lib/export').then(({ exportExcel }) => exportExcel(filename, sheetName, columns, rows));
+    void import('@/lib/export').then(({ exportExcel }) => exportExcel(filename, sheetName, columns, rows));
   };
 
   const handleCSV = () => {
     setOpen(false);
-    import('@/lib/export').then(({ exportCSV }) => exportCSV(filename, columns, rows));
+    void import('@/lib/export').then(({ exportCSV }) => exportCSV(filename, columns, rows));
   };
 
   return (

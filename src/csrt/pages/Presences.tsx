@@ -75,7 +75,6 @@ const classData: ClassData[] = [
 const weekDays = ['Lun 21', 'Mar 22', 'Mer 23', 'Jeu 24', 'Ven 25'];
 const weekRates = [94.6, 95.1, 93.8, 96.2, 94.0];
 const monthRates = [88, 90, 89, 92, 91, 93, 91, 91.3];
-const monthLabels = ['Sem 1', 'Sem 2', 'Sem 3', 'Sem 4', 'Sem 5', 'Sem 6', 'Sem 7', 'Sem 8'];
 
 const statusOrder: AttendanceStatus[] = ['présent', 'retard', 'justifié', 'absent'];
 
@@ -113,6 +112,11 @@ const statusIcon = (s: AttendanceStatus) => {
   }
 };
 
+function classRate(c: ClassData) {
+  if (!c.students.length) return 0;
+  return Math.round((c.students.filter((s) => s.status === 'présent').length / c.students.length) * 100);
+}
+
 export default function Presences() {
   const [view, setView] = useState<'aujourd\'hui' | 'semaine'>("aujourd'hui");
   const [activeClass, setActiveClass] = useState(0);
@@ -140,10 +144,6 @@ export default function Presences() {
 
   const weekData = useMemo(() => weekDays.map((day, i) => ({ day, rate: weekRates[i] ?? 0 })), []);
 
-  const classRate = (c: ClassData) => {
-    if (!c.students.length) return 0;
-    return Math.round((c.students.filter((s) => s.status === 'présent').length / c.students.length) * 100);
-  };
 
   const setStatus = (studentIndex: number, status: AttendanceStatus) => {
     setClasses(classes.map((c, ci) => {
@@ -170,7 +170,7 @@ export default function Presences() {
 
   const handleExport = () => {
     const rows = classes.flatMap((c) => c.students.map((s) => ({ class: c.name, student: s.name, status: s.status })));
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('presences_2026_2027', 'Présences — 2026/2027', 'Présences du jour', [
         { header: 'Classe', accessor: (r: { class: string; student: string; status: string }) => r.class },
         { header: 'Élève', accessor: (r: { class: string; student: string; status: string }) => r.student },
@@ -230,31 +230,32 @@ export default function Presences() {
         subtitle="Sélectionnez une classe pour faire l'appel ou consulter les présences"
         action={
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-            <ExportButton
-              filename="presences_2026_2027"
-              title="Présences — 2026/2027"
-              subtitle={view === "aujourd'hui" ? `Présences du jour — ${currentClass.name}` : 'Taux de présence hebdomadaire'}
-              sheetName="Présences"
-              /* eslint-disable @typescript-eslint/no-explicit-any */
-              columns={
-                view === "aujourd'hui"
-                  ? ([
-                      { header: 'Classe', accessor: (r: any) => r.class },
-                      { header: 'Élève', accessor: (r: any) => r.student },
-                      { header: 'Statut', accessor: (r: any) => r.status },
-                    ] as any)
-                  : ([
-                      { header: 'Jour', accessor: (r: any) => r.day },
-                      { header: 'Taux (%)', accessor: (r: any) => r.rate },
-                    ] as any)
-              }
-              rows={
-                (view === "aujourd'hui"
-                  ? classes.flatMap((c) => c.students.map((s) => ({ class: c.name, student: s.name, status: s.status })))
-                  : weekData) as any
-              }
-              /* eslint-enable @typescript-eslint/no-explicit-any */
-            />
+            {view === "aujourd'hui" ? (
+              <ExportButton
+                filename="presences_2026_2027"
+                title="Présences — 2026/2027"
+                subtitle={`Présences du jour — ${currentClass.name}`}
+                sheetName="Présences"
+                columns={[
+                  { header: 'Classe', accessor: (r: { class: string; student: string; status: string }) => r.class },
+                  { header: 'Élève', accessor: (r: { class: string; student: string; status: string }) => r.student },
+                  { header: 'Statut', accessor: (r: { class: string; student: string; status: string }) => r.status },
+                ]}
+                rows={classes.flatMap((c) => c.students.map((s) => ({ class: c.name, student: s.name, status: s.status })))}
+              />
+            ) : (
+              <ExportButton
+                filename="presences_2026_2027"
+                title="Présences — 2026/2027"
+                subtitle="Taux de présence hebdomadaire"
+                sheetName="Présences"
+                columns={[
+                  { header: 'Jour', accessor: (r: { day: string; rate: number }) => r.day },
+                  { header: 'Taux (%)', accessor: (r: { day: string; rate: number }) => r.rate },
+                ]}
+                rows={weekData}
+              />
+            )}
             <div className="chart-tabs">
               <button className={`chart-tab ${view === "aujourd'hui" ? 'active' : ''}`} onClick={() => setView("aujourd'hui")}>Aujourd'hui</button>
               <button className={`chart-tab ${view === 'semaine' ? 'active' : ''}`} onClick={() => setView('semaine')}>Semaine</button>

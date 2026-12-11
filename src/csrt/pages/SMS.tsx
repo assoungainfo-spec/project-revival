@@ -61,7 +61,6 @@ export default function SMS() {
 
   const segments = Math.max(1, Math.ceil(message.length / 160));
   const totalCost = segments * audience.recipients * COST_PER_SEGMENT;
-  const credits = 8753;
 
   const handleSend = () => {
     if (!message.trim()) return;
@@ -86,7 +85,7 @@ export default function SMS() {
   };
 
   const handleRapport = () => {
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('rapport_livraison_sms_2026_2027', 'Rapport de livraison SMS — 2026/2027', 'Historique des campagnes', [
         { header: 'Date', accessor: (r: typeof smsHistory[0]) => r.date },
         { header: 'Audience', accessor: (r: typeof smsHistory[0]) => r.audience },
@@ -153,14 +152,14 @@ export default function SMS() {
         <SectionCard title="Composer un message" subtitle="Sélectionnez l'audience et rédigez votre message">
           <div className="sms-composer">
             <div className="form-group">
-              <label className="form-label">Destinataires</label>
-              <select className="form-select" value={audience.label} onChange={(e) => setAudience(audienceOptions.find((o) => o.label === e.target.value) ?? audienceOptions[0]!)}>
+              <label htmlFor="csrt-sms-156" className="form-label">Destinataires</label>
+              <select id="csrt-sms-156" className="form-select" value={audience.label} onChange={(e) => setAudience(audienceOptions.find((o) => o.label === e.target.value) ?? audienceOptions[0]!)}>
                 {audienceOptions.map((opt) => <option key={opt.label} value={opt.label}>{opt.label}</option>)}
               </select>
             </div>
             <div className="form-group">
-              <label className="form-label">Message</label>
-              <textarea className="form-textarea" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Tapez votre message ici..." maxLength={480} />
+              <label htmlFor="csrt-sms-162" className="form-label">Message</label>
+              <textarea id="csrt-sms-162" className="form-textarea" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Tapez votre message ici..." maxLength={480} />
             </div>
             <div className="sms-meta">
               <div className="sms-counter">
@@ -176,7 +175,7 @@ export default function SMS() {
         <SectionCard title="Modèles de messages" subtitle="Modèles pré-enregistrés">
           <div className="template-list">
             {templates.map((tpl, i) => (
-              <div className="template-card" key={i} onClick={() => setMessage(tpl.body)}>
+              <div className="template-card" key={i} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMessage(tpl.body); } }} onClick={() => setMessage(tpl.body)}>
                 <strong>{tpl.name}</strong>
                 <p>{tpl.body}</p>
               </div>
@@ -236,8 +235,8 @@ export default function SMS() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Fichier de contacts</label>
-            <input type="file" style={{ padding: '8px', fontSize: '13px' }} />
+            <label htmlFor="csrt-sms-239">Fichier de contacts</label>
+            <input id="csrt-sms-239" type="file" style={{ padding: '8px', fontSize: '13px' }} />
           </div>
           <div className="modal-field full">
             <p style={{ fontSize: '13px', color: 'var(--gray-500)' }}>Formats acceptés: CSV, Excel (.xlsx). Chaque ligne doit contenir le nom et le numéro de téléphone du parent.</p>
@@ -260,8 +259,8 @@ export default function SMS() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Nombre de crédits</label>
-            <input type="number" value={rechargeAmount} onChange={(e) => setRechargeAmount(e.target.value)} placeholder="ex: 5000" autoFocus />
+            <label htmlFor="csrt-sms-263">Nombre de crédits</label>
+            <input id="csrt-sms-263" type="number" value={rechargeAmount} onChange={(e) => setRechargeAmount(e.target.value)} placeholder="ex: 5000" autoFocus />
           </div>
           <div className="modal-field full">
             <p style={{ fontSize: '13px', color: 'var(--gray-500)' }}>Coût: 15 FCFA par crédit. 1 crédit = 1 segment SMS (160 caractères).</p>
@@ -284,12 +283,12 @@ export default function SMS() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Nom du modèle *</label>
-            <input type="text" value={templateForm.name} onChange={(e) => setTemplateForm({ ...templateForm, name: e.target.value })} placeholder="ex: Convocation conseil" autoFocus />
+            <label htmlFor="csrt-sms-287">Nom du modèle *</label>
+            <input id="csrt-sms-287" type="text" value={templateForm.name} onChange={(e) => setTemplateForm({ ...templateForm, name: e.target.value })} placeholder="ex: Convocation conseil" autoFocus />
           </div>
           <div className="modal-field full">
-            <label>Contenu du message *</label>
-            <textarea className="form-textarea" value={templateForm.body} onChange={(e) => setTemplateForm({ ...templateForm, body: e.target.value })} placeholder="Tapez le message..." maxLength={480} />
+            <label htmlFor="csrt-sms-291">Contenu du message *</label>
+            <textarea id="csrt-sms-291" className="form-textarea" value={templateForm.body} onChange={(e) => setTemplateForm({ ...templateForm, body: e.target.value })} placeholder="Tapez le message..." maxLength={480} />
           </div>
         </div>
       </Modal>

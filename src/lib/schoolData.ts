@@ -24,15 +24,6 @@ export type Student = {
   documents: { name: string; type: string; date: string }[];
 };
 
-const photos = {
-  boy1: 'https://images.pexels.com/photos/16884579/pexels-photo-16884579.jpeg?auto=compress&cs=tinysrgb&h=200&w=200&fit=crop',
-  boy2: 'https://images.pexels.com/photos/16892312/pexels-photo-16892312.jpeg?auto=compress&cs=tinysrgb&h=200&w=200&fit=crop',
-  boy3: 'https://images.pexels.com/photos/16892334/pexels-photo-16892334.jpeg?auto=compress&cs=tinysrgb&h=200&w=200&fit=crop',
-  girl1: 'https://images.pexels.com/photos/16884591/pexels-photo-16884591.jpeg?auto=compress&cs=tinysrgb&h=200&w=200&fit=crop',
-  girl2: 'https://images.pexels.com/photos/16892319/pexels-photo-16892319.jpeg?auto=compress&cs=tinysrgb&h=200&w=200&fit=crop',
-  girl3: 'https://images.pexels.com/photos/16892326/pexels-photo-16892326.jpeg?auto=compress&cs=tinysrgb&h=200&w=200&fit=crop',
-};
-
 function buildSubjects(template: number[][]): Subject[] {
   const subjectDefs = [
     { name: 'Mathématiques', coefficient: 4, maxScore: 20 },

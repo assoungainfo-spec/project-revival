@@ -71,7 +71,7 @@ export default function Parents() {
   const activeCount = parents.filter((p) => p.status === 'actif').length;
 
   const handleExport = () => {
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('parents_2026_2027', 'Annuaire des parents — 2026/2027', 'Familles et contacts', [
         { header: 'Parent', accessor: (p: typeof parents[0]) => p.name },
         { header: 'Élève', accessor: (p: typeof parents[0]) => p.student },
@@ -224,15 +224,15 @@ export default function Parents() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Parent</label>
-            <select value={contactForm.parent} onChange={(e) => setContactForm({ ...contactForm, parent: e.target.value })}>
+            <label htmlFor="csrt-parents-227">Parent</label>
+            <select id="csrt-parents-227" value={contactForm.parent} onChange={(e) => setContactForm({ ...contactForm, parent: e.target.value })}>
               <option value="">Sélectionner un parent...</option>
               {parents.map((p) => <option key={p.name} value={p.name}>{p.name} — {p.student}</option>)}
             </select>
           </div>
           <div className="modal-field full">
-            <label>Canal</label>
-            <select value={contactForm.channel} onChange={(e) => setContactForm({ ...contactForm, channel: e.target.value })}>
+            <label htmlFor="csrt-parents-234">Canal</label>
+            <select id="csrt-parents-234" value={contactForm.channel} onChange={(e) => setContactForm({ ...contactForm, channel: e.target.value })}>
               <option>Téléphone</option>
               <option>Email</option>
               <option>SMS</option>
@@ -256,19 +256,19 @@ export default function Parents() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Parent</label>
-            <select value={rdvForm.parent} onChange={(e) => setRdvForm({ ...rdvForm, parent: e.target.value })}>
+            <label htmlFor="csrt-parents-259">Parent</label>
+            <select id="csrt-parents-259" value={rdvForm.parent} onChange={(e) => setRdvForm({ ...rdvForm, parent: e.target.value })}>
               <option value="">Sélectionner un parent...</option>
               {parents.map((p) => <option key={p.name} value={p.name}>{p.name}</option>)}
             </select>
           </div>
           <div className="modal-field full">
-            <label>Sujet</label>
-            <input type="text" value={rdvForm.subject} onChange={(e) => setRdvForm({ ...rdvForm, subject: e.target.value })} placeholder="ex: Bulletin trimestre 1" />
+            <label htmlFor="csrt-parents-266">Sujet</label>
+            <input id="csrt-parents-266" type="text" value={rdvForm.subject} onChange={(e) => setRdvForm({ ...rdvForm, subject: e.target.value })} placeholder="ex: Bulletin trimestre 1" />
           </div>
           <div className="modal-field full">
-            <label>Date</label>
-            <input type="date" value={rdvForm.date} onChange={(e) => setRdvForm({ ...rdvForm, date: e.target.value })} />
+            <label htmlFor="csrt-parents-270">Date</label>
+            <input id="csrt-parents-270" type="date" value={rdvForm.date} onChange={(e) => setRdvForm({ ...rdvForm, date: e.target.value })} />
           </div>
         </div>
       </Modal>
@@ -288,15 +288,15 @@ export default function Parents() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Parent</label>
-            <select value={messageForm.parent} onChange={(e) => setMessageForm({ ...messageForm, parent: e.target.value })}>
+            <label htmlFor="csrt-parents-291">Parent</label>
+            <select id="csrt-parents-291" value={messageForm.parent} onChange={(e) => setMessageForm({ ...messageForm, parent: e.target.value })}>
               <option value="">Sélectionner un parent...</option>
               {parents.map((p) => <option key={p.name} value={p.name}>{p.name}</option>)}
             </select>
           </div>
           <div className="modal-field full">
-            <label>Message</label>
-            <textarea className="form-textarea" value={messageForm.body} onChange={(e) => setMessageForm({ ...messageForm, body: e.target.value })} placeholder="Tapez votre message..." maxLength={480} />
+            <label htmlFor="csrt-parents-298">Message</label>
+            <textarea id="csrt-parents-298" className="form-textarea" value={messageForm.body} onChange={(e) => setMessageForm({ ...messageForm, body: e.target.value })} placeholder="Tapez votre message..." maxLength={480} />
           </div>
         </div>
       </Modal>

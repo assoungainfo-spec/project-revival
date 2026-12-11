@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  Award,
   CalendarCheck,
   Camera,
   CheckCircle,
@@ -16,7 +15,6 @@ import {
   Mail,
   Phone,
   Search,
-  TrendingDown,
   TrendingUp,
   UserPlus,
   Users,
@@ -109,7 +107,7 @@ export default function Eleves() {
   [students]);
 
   const sortedByRank = useMemo(() =>
-    [...allResults].sort((a, b) => b.result.generalAverage - a.result.generalAverage),
+    allResults.toSorted((a, b) => b.result.generalAverage - a.result.generalAverage),
   [allResults]);
 
   const generalAvg = (allResults.reduce((sum, r) => sum + r.result.generalAverage, 0) / allResults.length).toFixed(1);
@@ -253,6 +251,7 @@ export default function Eleves() {
             <div
               key={student.id}
               className={`demo-student-card ${result.successRate ? '' : 'demo-student-warn'}`}
+              role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setFicheStudent(student); setFicheTab('informations'); } }}
               onClick={() => { setFicheStudent(student); setFicheTab('informations'); }}
             >
               <div className={`demo-student-rank-badge rank-${result.rank <= 3 ? result.rank : 'default'}`}>
@@ -503,22 +502,22 @@ export default function Eleves() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Nom de l'élève *</label>
-            <input type="text" value={inscrireForm.name} onChange={(e) => setInscrireForm({ ...inscrireForm, name: e.target.value })} placeholder="ex: Grâce Mavoungou" autoFocus />
+            <label htmlFor="csrt-eleves-506">Nom de l'élève *</label>
+            <input id="csrt-eleves-506" type="text" value={inscrireForm.name} onChange={(e) => setInscrireForm({ ...inscrireForm, name: e.target.value })} placeholder="ex: Grâce Mavoungou" autoFocus />
           </div>
           <div className="modal-field">
-            <label>Classe</label>
-            <select value={inscrireForm.class} onChange={(e) => setInscrireForm({ ...inscrireForm, class: e.target.value })}>
+            <label htmlFor="csrt-eleves-510">Classe</label>
+            <select id="csrt-eleves-510" value={inscrireForm.class} onChange={(e) => setInscrireForm({ ...inscrireForm, class: e.target.value })}>
               {schoolClasses.map((c) => <option key={c}>{c}</option>)}
             </select>
           </div>
           <div className="modal-field">
-            <label>Téléphone</label>
-            <input type="text" value={inscrireForm.phone} onChange={(e) => setInscrireForm({ ...inscrireForm, phone: e.target.value })} placeholder="+242 06 ..." />
+            <label htmlFor="csrt-eleves-516">Téléphone</label>
+            <input id="csrt-eleves-516" type="text" value={inscrireForm.phone} onChange={(e) => setInscrireForm({ ...inscrireForm, phone: e.target.value })} placeholder="+242 06 ..." />
           </div>
           <div className="modal-field full">
-            <label>Parent / Tuteur *</label>
-            <input type="text" value={inscrireForm.parent} onChange={(e) => setInscrireForm({ ...inscrireForm, parent: e.target.value })} placeholder="ex: Mme Mavoungou" />
+            <label htmlFor="csrt-eleves-520">Parent / Tuteur *</label>
+            <input id="csrt-eleves-520" type="text" value={inscrireForm.parent} onChange={(e) => setInscrireForm({ ...inscrireForm, parent: e.target.value })} placeholder="ex: Mme Mavoungou" />
           </div>
         </div>
       </Modal>
@@ -538,8 +537,8 @@ export default function Eleves() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Fichier CSV</label>
-            <input type="file" accept=".csv" style={{ padding: '8px', fontSize: '13px' }} />
+            <label htmlFor="csrt-eleves-541">Fichier CSV</label>
+            <input id="csrt-eleves-541" type="file" accept=".csv" style={{ padding: '8px', fontSize: '13px' }} />
           </div>
           <div className="modal-field full">
             <p style={{ fontSize: '13px', color: 'var(--gray-500)' }}>Format: nom, classe, sexe, parent, téléphone. Une ligne par élève.</p>

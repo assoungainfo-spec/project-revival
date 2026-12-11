@@ -64,7 +64,7 @@ export function PhotoUpload({
     setUploading(false);
   };
 
-  const handleRemove = async () => {
+  const handleRemove = () => {
     setPreview(null);
     onUploaded('');
   };
@@ -77,11 +77,13 @@ export function PhotoUpload({
           type="file"
           accept="image/*"
           style={{ display: 'none' }}
-          onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }}
+          onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleFile(f); }}
         />
         <div
           className="photo-upload-avatar-circle"
-          onClick={() => !uploading && fileRef.current?.click()}
+          onClick={() => { if (!uploading) fileRef.current?.click(); }}
+          role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!uploading) fileRef.current?.click(); } }}
+          aria-label={label}
           style={preview ? { backgroundImage: `url(${preview})` } : undefined}
         >
           {!preview && !uploading && <Camera size={22} />}
@@ -106,11 +108,13 @@ export function PhotoUpload({
         type="file"
         accept="image/*"
         style={{ display: 'none' }}
-        onChange={(e) => { const f = e.target.files?.[0]; if (f) handleFile(f); }}
+        onChange={(e) => { const f = e.target.files?.[0]; if (f) void handleFile(f); }}
       />
       <div
         className="photo-upload-cover-area"
-        onClick={() => !uploading && fileRef.current?.click()}
+        onClick={() => { if (!uploading) fileRef.current?.click(); }}
+          role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!uploading) fileRef.current?.click(); } }}
+          aria-label={label}
         style={preview ? { backgroundImage: `url(${preview})` } : undefined}
       >
         {!preview && !uploading && (

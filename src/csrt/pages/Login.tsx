@@ -15,9 +15,6 @@ import {
   Wallet,
   ClipboardList,
   Clock,
-  TrendingUp,
-  Calendar,
-  Award,
 } from 'lucide-react';
 
 type Role = {
@@ -159,7 +156,7 @@ export default function Login({ onLogin }: { onLogin: (role: Role) => void }) {
             {/* Role selector */}
             <div className="login-role-section">
               <div className="login-section-row">
-                <label className="login-section-label">Sélectionnez votre poste</label>
+                <span className="login-section-label">Sélectionnez votre poste</span>
                 <span className="login-section-count">{roles.length} postes disponibles</span>
               </div>
               <div className="login-role-grid">
@@ -215,10 +212,10 @@ export default function Login({ onLogin }: { onLogin: (role: Role) => void }) {
             {/* Login form */}
             <form className="login-form" onSubmit={handleSubmit}>
               <div className="login-field">
-                <label>Adresse email professionnelle</label>
+                <label htmlFor="csrt-login-218">Adresse email professionnelle</label>
                 <div className="login-input-wrap">
                   <Mail size={17} className="login-input-icon" />
-                  <input
+                  <input id="csrt-login-218"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -229,10 +226,10 @@ export default function Login({ onLogin }: { onLogin: (role: Role) => void }) {
               </div>
 
               <div className="login-field">
-                <label>Mot de passe</label>
+                <label htmlFor="csrt-login-232">Mot de passe</label>
                 <div className="login-input-wrap">
                   <Lock size={17} className="login-input-icon" />
-                  <input
+                  <input id="csrt-login-232"
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}

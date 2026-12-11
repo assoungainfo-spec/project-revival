@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   BookOpen,
-  Check,
   CheckCircle,
   Download,
   GraduationCap,
@@ -146,7 +145,7 @@ export default function Classes() {
   };
 
   const handleExport = () => {
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('classes_2026_2027', 'Classes — Année 2026/2027', 'Liste des classes et effectifs', [
         { header: 'Classe', accessor: (c: ClassInfo) => c.name },
         { header: 'Niveau', accessor: (c: ClassInfo) => c.level },
@@ -331,8 +330,8 @@ export default function Classes() {
 
       {/* Class modal */}
       {classModalOpen && (
-        <div className="modal-overlay" onClick={() => setClassModalOpen(false)}>
-          <div className="modal-card" style={{ maxWidth: '480px' }} onClick={(e) => e.stopPropagation()}>
+        <div className="modal-overlay" role="presentation" onClick={(e) => { if (e.target === e.currentTarget) setClassModalOpen(false); }}>
+          <div className="modal-card" style={{ maxWidth: '480px' }}>
             <div className="modal-header">
               <div>
                 <h3>{editingClass ? 'Modifier la classe' : 'Nouvelle classe'}</h3>
@@ -344,29 +343,29 @@ export default function Classes() {
               <form className="settings-form" onSubmit={saveClass}>
                 <div className="form-row">
                   <div className="form-group">
-                    <label className="form-label">Nom de la classe *</label>
-                    <input className="form-input" value={classForm.name} onChange={(e) => setClassForm({ ...classForm, name: e.target.value })} placeholder="Ex: 4e B" autoFocus />
+                    <label htmlFor="csrt-classes-347" className="form-label">Nom de la classe *</label>
+                    <input id="csrt-classes-347" className="form-input" value={classForm.name} onChange={(e) => setClassForm({ ...classForm, name: e.target.value })} placeholder="Ex: 4e B" autoFocus />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Niveau</label>
-                    <select className="form-select" value={classForm.level} onChange={(e) => setClassForm({ ...classForm, level: e.target.value })}>
+                    <label htmlFor="csrt-classes-351" className="form-label">Niveau</label>
+                    <select id="csrt-classes-351" className="form-select" value={classForm.level} onChange={(e) => setClassForm({ ...classForm, level: e.target.value })}>
                       {levelOptions.map((l) => <option key={l} value={l}>{l}</option>)}
                     </select>
                   </div>
                 </div>
                 <div className="form-row">
                   <div className="form-group">
-                    <label className="form-label">Effectif</label>
-                    <input className="form-input" type="number" min={0} value={classForm.students} onChange={(e) => setClassForm({ ...classForm, students: parseInt(e.target.value) || 0 })} placeholder="Ex: 32" />
+                    <label htmlFor="csrt-classes-359" className="form-label">Effectif</label>
+                    <input id="csrt-classes-359" className="form-input" type="number" min={0} value={classForm.students} onChange={(e) => setClassForm({ ...classForm, students: parseInt(e.target.value) || 0 })} placeholder="Ex: 32" />
                   </div>
                   <div className="form-group">
-                    <label className="form-label">Salle</label>
-                    <input className="form-input" value={classForm.room} onChange={(e) => setClassForm({ ...classForm, room: e.target.value })} placeholder="Ex: Salle 26" />
+                    <label htmlFor="csrt-classes-363" className="form-label">Salle</label>
+                    <input id="csrt-classes-363" className="form-input" value={classForm.room} onChange={(e) => setClassForm({ ...classForm, room: e.target.value })} placeholder="Ex: Salle 26" />
                   </div>
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Enseignant principal</label>
-                  <input className="form-input" value={classForm.teacher} onChange={(e) => setClassForm({ ...classForm, teacher: e.target.value })} placeholder="Ex: Mme Bockia" />
+                  <label htmlFor="csrt-classes-368" className="form-label">Enseignant principal</label>
+                  <input id="csrt-classes-368" className="form-input" value={classForm.teacher} onChange={(e) => setClassForm({ ...classForm, teacher: e.target.value })} placeholder="Ex: Mme Bockia" />
                 </div>
               </form>
             </div>
@@ -380,8 +379,8 @@ export default function Classes() {
 
       {/* Subject modal */}
       {subjectModalOpen && (
-        <div className="modal-overlay" onClick={() => setSubjectModalOpen(false)}>
-          <div className="modal-card" style={{ maxWidth: '440px' }} onClick={(e) => e.stopPropagation()}>
+        <div className="modal-overlay" role="presentation" onClick={(e) => { if (e.target === e.currentTarget) setSubjectModalOpen(false); }}>
+          <div className="modal-card" style={{ maxWidth: '440px' }}>
             <div className="modal-header">
               <div>
                 <h3>{editingSubject ? 'Modifier la matière' : 'Nouvelle matière'}</h3>
@@ -392,16 +391,16 @@ export default function Classes() {
             <div className="modal-body">
               <form className="settings-form" onSubmit={saveSubject}>
                 <div className="form-group">
-                  <label className="form-label">Nom de la matière *</label>
-                  <input className="form-input" value={subjectForm.name} onChange={(e) => setSubjectForm({ ...subjectForm, name: e.target.value })} placeholder="Ex: Physique-Chimie" autoFocus />
+                  <label htmlFor="csrt-classes-395" className="form-label">Nom de la matière *</label>
+                  <input id="csrt-classes-395" className="form-input" value={subjectForm.name} onChange={(e) => setSubjectForm({ ...subjectForm, name: e.target.value })} placeholder="Ex: Physique-Chimie" autoFocus />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Enseignant</label>
-                  <input className="form-input" value={subjectForm.teacher} onChange={(e) => setSubjectForm({ ...subjectForm, teacher: e.target.value })} placeholder="Ex: M. Loemba" />
+                  <label htmlFor="csrt-classes-399" className="form-label">Enseignant</label>
+                  <input id="csrt-classes-399" className="form-input" value={subjectForm.teacher} onChange={(e) => setSubjectForm({ ...subjectForm, teacher: e.target.value })} placeholder="Ex: M. Loemba" />
                 </div>
                 <div className="form-group">
-                  <label className="form-label">Coefficient</label>
-                  <input className="form-input" type="number" min={1} max={10} value={subjectForm.coeff} onChange={(e) => setSubjectForm({ ...subjectForm, coeff: parseInt(e.target.value) || 1 })} placeholder="Ex: 3" />
+                  <label htmlFor="csrt-classes-403" className="form-label">Coefficient</label>
+                  <input id="csrt-classes-403" className="form-input" type="number" min={1} max={10} value={subjectForm.coeff} onChange={(e) => setSubjectForm({ ...subjectForm, coeff: parseInt(e.target.value) || 1 })} placeholder="Ex: 3" />
                 </div>
               </form>
             </div>
@@ -432,8 +431,8 @@ export default function Classes() {
         <form className="settings-form" onSubmit={handleAssignProf}>
           <div className="modal-form-grid">
             <div className="modal-field">
-              <label className="form-label">Classe *</label>
-              <select
+              <label htmlFor="csrt-classes-435" className="form-label">Classe *</label>
+              <select id="csrt-classes-435"
                 className="form-select"
                 value={assignForm.classId}
                 onChange={(e) => setAssignForm({ ...assignForm, classId: e.target.value })}
@@ -446,8 +445,8 @@ export default function Classes() {
               </select>
             </div>
             <div className="modal-field">
-              <label className="form-label">Matière *</label>
-              <select
+              <label htmlFor="csrt-classes-449" className="form-label">Matière *</label>
+              <select id="csrt-classes-449"
                 className="form-select"
                 value={assignForm.subjectId}
                 onChange={(e) => setAssignForm({ ...assignForm, subjectId: e.target.value })}
@@ -459,8 +458,8 @@ export default function Classes() {
               </select>
             </div>
             <div className="modal-field full">
-              <label className="form-label">Nom de l'enseignant</label>
-              <input
+              <label htmlFor="csrt-classes-462" className="form-label">Nom de l'enseignant</label>
+              <input id="csrt-classes-462"
                 className="form-input"
                 value={assignForm.teacher}
                 onChange={(e) => setAssignForm({ ...assignForm, teacher: e.target.value })}

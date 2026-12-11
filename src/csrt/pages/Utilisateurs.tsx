@@ -1,7 +1,6 @@
 import { useMemo, useState, useEffect } from 'react';
 import {
   CheckCircle,
-  Download,
   Eye,
   KeyRound,
   Plus,
@@ -352,8 +351,8 @@ export default function Utilisateurs() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Nom complet</label>
-            <input
+            <label htmlFor="csrt-utilisateurs-355">Nom complet</label>
+            <input id="csrt-utilisateurs-355"
               type="text"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -361,8 +360,8 @@ export default function Utilisateurs() {
             />
           </div>
           <div className="modal-field full">
-            <label>Email</label>
-            <input
+            <label htmlFor="csrt-utilisateurs-364">Email</label>
+            <input id="csrt-utilisateurs-364"
               type="text"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -370,8 +369,8 @@ export default function Utilisateurs() {
             />
           </div>
           <div className="modal-field full">
-            <label>Rôle</label>
-            <select value={form.role} onChange={(e) => setForm({ ...form, role: e.target.value as Role })}>
+            <label htmlFor="csrt-utilisateurs-373">Rôle</label>
+            <select id="csrt-utilisateurs-373" value={form.role} onChange={(e) => { const role = allRoles.find((r) => r === e.target.value); if (role) setForm({ ...form, role }); }}>
               {allRoles.map((r) => <option key={r} value={r}>{r}</option>)}
             </select>
           </div>

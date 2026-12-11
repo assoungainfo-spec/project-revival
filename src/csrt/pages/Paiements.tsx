@@ -114,7 +114,7 @@ export default function Paiements() {
 
   const handleGenerateRecus = () => {
     const paidPayments = payments.filter((p) => p.status === 'payé');
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF(
         'recus_paiements_2026_2027',
         'Reçus de paiement — 2026/2027',
@@ -140,7 +140,7 @@ export default function Paiements() {
       .filter((p) => p.status !== 'payé')
       .reduce((sum, p) => sum + parseInt(p.amount.replace(/\s/g, '') || '0', 10), 0);
 
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF(
         'rapport_financier_2026_2027',
         'Rapport financier — 2026/2027',
@@ -304,21 +304,21 @@ export default function Paiements() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Élève</label>
-            <select value={form.student} onChange={(e) => setForm({ ...form, student: e.target.value })}>
+            <label htmlFor="csrt-paiements-307">Élève</label>
+            <select id="csrt-paiements-307" value={form.student} onChange={(e) => setForm({ ...form, student: e.target.value })}>
               <option value="">Sélectionner un élève...</option>
               {studentOptions.map((s) => <option key={s} value={s}>{s} — {studentClassMap[s]}</option>)}
             </select>
           </div>
           <div className="modal-field">
-            <label>Tranche / Type de frais</label>
-            <select value={form.tranche} onChange={(e) => setForm({ ...form, tranche: e.target.value })}>
+            <label htmlFor="csrt-paiements-314">Tranche / Type de frais</label>
+            <select id="csrt-paiements-314" value={form.tranche} onChange={(e) => setForm({ ...form, tranche: e.target.value })}>
               {tranches.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </div>
           <div className="modal-field">
-            <label>Mode de paiement</label>
-            <select value={form.method} onChange={(e) => setForm({ ...form, method: e.target.value })}>
+            <label htmlFor="csrt-paiements-320">Mode de paiement</label>
+            <select id="csrt-paiements-320" value={form.method} onChange={(e) => setForm({ ...form, method: e.target.value })}>
               <option>Espèces</option>
               <option>Virement bancaire</option>
               <option>Mobile Money</option>
@@ -326,8 +326,8 @@ export default function Paiements() {
             </select>
           </div>
           <div className="modal-field full">
-            <label>Montant (FCFA)</label>
-            <input
+            <label htmlFor="csrt-paiements-329">Montant (FCFA)</label>
+            <input id="csrt-paiements-329"
               type="text"
               value={form.amount}
               onChange={(e) => setForm({ ...form, amount: e.target.value })}
@@ -389,8 +389,8 @@ export default function Paiements() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Période</label>
-            <select defaultValue="T1 2026-2027">
+            <label htmlFor="csrt-paiements-392">Période</label>
+            <select id="csrt-paiements-392" defaultValue="T1 2026-2027">
               <option>T1 2026-2027</option>
               <option>T2 2026-2027</option>
               <option>T3 2026-2027</option>
@@ -398,8 +398,8 @@ export default function Paiements() {
             </select>
           </div>
           <div className="modal-field full">
-            <label>Inclure</label>
-            <select defaultValue="Tous les paiements">
+            <label htmlFor="csrt-paiements-401">Inclure</label>
+            <select id="csrt-paiements-401" defaultValue="Tous les paiements">
               <option>Tous les paiements</option>
               <option>Paiements payés uniquement</option>
               <option>Impayés uniquement</option>

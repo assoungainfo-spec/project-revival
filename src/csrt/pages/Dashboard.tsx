@@ -2,177 +2,27 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
   Award,
-  BarChart3,
-  BellRing,
   BookOpen,
   CalendarCheck,
   Camera,
-  CheckCircle2,
   ChevronDown,
   CircleDollarSign,
   ClipboardList,
   FileText,
-  GraduationCap,
-  Image as ImageIcon,
   Loader2,
   Medal,
-  MoreHorizontal,
-  Plus,
-  Receipt,
   TrendingDown,
   TrendingUp,
-  UserPlus,
   Users,
   X,
 } from 'lucide-react';
 import { AreaChart, DonutChart, PageHeader, SectionCard, Sparkline, StatCard } from '@/csrt/components/shared';
 import { PhotoUpload } from '@/csrt/components/PhotoUpload';
 import { supabase } from '@/integrations/supabase/client';
+import { activities, revenueData, revenueLabels, genderSegments, levelSegments, paymentSegments, classList, classAverages, subjectAverages, topStudents, mentionSegments, gradeTrendData, gradeTrendLabels, quickActions, EnrollmentBars, type ClassPhoto } from '@/csrt/pages/dashboardData';
 
-type Activity = { title: string; description: string; time: string; tone: 'blue' | 'green' | 'gold' | 'red' };
 
-const activities: Activity[] = [
-  { title: 'Nouvelle inscription validée', description: 'Élève : M. Kabala Prisca · Classe : 6ème A', time: 'Il y a 8 min', tone: 'blue' },
-  { title: 'Paiement enregistré', description: 'Parent Tshilumba André · 150 000 FCFA · Scolarité T1', time: 'Il y a 23 min', tone: 'green' },
-  { title: 'Absences saisies — 4ème B', description: '12 absences enregistrées par Prof. Ntumba', time: 'Il y a 41 min', tone: 'gold' },
-  { title: 'Bulletins générés — CM2 A', description: '34 bulletins T1 générés et verrouillés', time: 'Il y a 1 h 12 min', tone: 'blue' },
-  { title: "Dossier d'inscription refusé", description: 'Élève : Ilunga Mutombo Patrick · pièces manquantes', time: 'Il y a 2 h 05 min', tone: 'red' },
-];
-
-const enrollmentData = [148, 102, 48, 18, 31, 14, 22, 8, 5];
-const enrollmentLabels = ['Sep', 'Oct', 'Nov', 'Déc', 'Jan', 'Fév', 'Mar', 'Avr', 'Mai'];
-const revenueData = [6.2, 4.8, 2.1, 0.9, 1.4, 0.7, 1.0, 0.3, 0.2];
-const revenueLabels = enrollmentLabels;
-
-const genderSegments = [
-  { label: 'Garçons', value: 613, color: '#0d2342' },
-  { label: 'Filles', value: 634, color: '#059669' },
-];
-
-const levelSegments = [
-  { label: 'Maternelle', value: 124, color: '#fbbf24' },
-  { label: 'Primaire', value: 486, color: '#2563eb' },
-  { label: 'Collège', value: 637, color: '#059669' },
-];
-
-const paymentSegments = [
-  { label: 'À jour', value: 977, color: '#059669' },
-  { label: 'Retard < 30j', value: 228, color: '#fbbf24' },
-  { label: 'Retard > 30j', value: 42, color: '#dc2626' },
-];
-
-const classDistribution = [
-  { level: 'Maternelle', boys: 62, girls: 62 },
-  { level: 'CP', boys: 48, girls: 52 },
-  { level: 'CE1', boys: 44, girls: 46 },
-  { level: 'CE2', boys: 41, girls: 43 },
-  { level: 'CM1', boys: 38, girls: 40 },
-  { level: 'CM2', boys: 35, girls: 39 },
-  { level: '6e', boys: 62, girls: 62 },
-  { level: '5e', boys: 58, girls: 60 },
-  { level: '4e', boys: 55, girls: 57 },
-  { level: '3e', boys: 52, girls: 54 },
-];
-
-const monthlyRevenue = [
-  { month: 'Sep', amount: 6.2 },
-  { month: 'Oct', amount: 4.8 },
-  { month: 'Nov', amount: 2.1 },
-  { month: 'Déc', amount: 0.9 },
-  { month: 'Jan', amount: 1.4 },
-  { month: 'Fév', amount: 0.7 },
-  { month: 'Mar', amount: 1.0 },
-  { month: 'Avr', amount: 0.3 },
-  { month: 'Mai', amount: 0.2 },
-];
-
-const attendanceTrend = [88.2, 89.5, 90.1, 91.0, 90.8, 91.5, 91.3];
-
-type ClassPhoto = {
-  id: string;
-  class_name: string;
-  photo_url: string;
-  caption: string | null;
-};
-
-const classList = ['CM1 A', 'CM2 B', '6e A', '6e B', '5e A', '5e B', '4e A', '4e B', '3e A', '3e B'];
-
-const classAverages = [
-  { class: 'CM1 A', avg: 13.8, color: '#2563eb' },
-  { class: 'CM2 B', avg: 14.2, color: '#059669' },
-  { class: '6e A', avg: 12.5, color: '#d97706' },
-  { class: '6e B', avg: 11.8, color: '#0ea5e9' },
-  { class: '5e A', avg: 12.1, color: '#7c3aed' },
-  { class: '5e B', avg: 10.4, color: '#db2777' },
-  { class: '4e A', avg: 11.5, color: '#0891b2' },
-  { class: '4e B', avg: 10.9, color: '#65a30d' },
-  { class: '3e A', avg: 13.2, color: '#c026d3' },
-  { class: '3e B', avg: 12.7, color: '#ea580c' },
-];
-
-const subjectAverages = [
-  { subject: 'Mathématiques', avg: 11.4, coeff: 4 },
-  { subject: 'Français', avg: 13.1, coeff: 4 },
-  { subject: 'Histoire-Géo', avg: 12.8, coeff: 2 },
-  { subject: 'Sciences (SVT)', avg: 12.2, coeff: 2 },
-  { subject: 'Anglais', avg: 14.5, coeff: 2 },
-  { subject: 'EPS', avg: 15.8, coeff: 1 },
-  { subject: 'Informatique', avg: 15.2, coeff: 1 },
-];
-
-const topStudents = [
-  { name: 'Grâce Mavoungou', class: 'CM2 B', avg: 16.5, rank: 1, trend: 'up' as const },
-  { name: 'Naomi Mboussi', class: '3e B', avg: 15.7, rank: 2, trend: 'up' as const },
-  { name: 'David Ngoma', class: '6e A', avg: 14.2, rank: 3, trend: 'up' as const },
-  { name: 'Sarah Loemba', class: '5e B', avg: 13.8, rank: 4, trend: 'stable' as const },
-  { name: 'Junior Nganga', class: 'CM1 A', avg: 12.3, rank: 5, trend: 'stable' as const },
-];
-
-const mentionSegments = [
-  { label: 'Félicitations (≥15)', value: 184, color: '#059669' },
-  { label: 'Encouragements (12–15)', value: 562, color: '#2563eb' },
-  { label: 'Tableau (10–12)', value: 310, color: '#fbbf24' },
-  { label: 'Insuffisant (<10)', value: 191, color: '#dc2626' },
-];
-
-const gradeTrendData = [11.8, 12.1, 12.5, 12.8, 13.0, 13.2, 13.4, 13.5];
-const gradeTrendLabels = ['Sep', 'Oct', 'Nov', 'Déc', 'Jan', 'Fév', 'Mar', 'Avr'];
-
-const quickActions = [
-  { label: 'Nouvelle inscription', icon: UserPlus, tone: 'blue', page: 'Inscriptions' },
-  { label: 'Enregistrer paiement', icon: Receipt, tone: 'green', page: 'Paiements & Reçus' },
-  { label: 'Saisir absences', icon: CalendarCheck, tone: 'gold', page: 'Absences & Présences' },
-  { label: 'Générer bulletins', icon: FileText, tone: 'purple', page: 'Notes & Bulletins' },
-  { label: 'Rapport financier', icon: BarChart3, tone: 'sky', page: 'Rapports financiers' },
-];
-
-function EnrollmentBars() {
-  const max = Math.max(...enrollmentData);
-  return (
-    <div className="bar-chart-wrap">
-      <div className="bar-chart-grid">
-        {[0, 40, 80, 120, 160].map((value) => <span key={value}>{value}</span>)}
-      </div>
-      <div className="bar-chart-area">
-        <div className="bar-grid-lines"><i /><i /><i /><i /><i /></div>
-        <div className="bar-columns">
-          {enrollmentData.map((value, index) => (
-            <div className="bar-column" key={enrollmentLabels[index]}>
-              <div className="bar-pair">
-                <span className="bar boys" style={{ height: `${(value / max) * 100}%` }} />
-                <span className="bar girls" style={{ height: `${((value * (index % 2 ? 1.08 : .94)) / max) * 100}%` }} />
-              </div>
-              <small>{enrollmentLabels[index]}</small>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="chart-legend"><span><i className="legend-navy" /> Garçons</span><span><i className="legend-green" /> Filles</span></div>
-    </div>
-  );
-}
-
-export default function Dashboard({ selectPage, search, setSearch }: {
+export default function Dashboard({ selectPage, search }: {
   selectPage: (page: string) => void;
   search: string;
   setSearch: (value: string) => void;
@@ -189,9 +39,9 @@ export default function Dashboard({ selectPage, search, setSearch }: {
   }, [search]);
 
   useEffect(() => {
-    (async () => {
+    void (async () => {
       const { data } = await supabase.from('class_photos').select('*').order('uploaded_at', { ascending: false });
-      if (data) setClassPhotos(data as ClassPhoto[]);
+      if (data) setClassPhotos(data);
       setLoadingPhotos(false);
     })();
   }, []);
@@ -650,7 +500,7 @@ export default function Dashboard({ selectPage, search, setSearch }: {
                       </div>
                     </div>
                   ) : (
-                    <div className="class-photo-empty" onClick={() => setPhotoClass(cls)}>
+                    <div className="class-photo-empty" role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPhotoClass(cls); } }} onClick={() => setPhotoClass(cls)}>
                       <Camera size={24} />
                       <strong>{cls}</strong>
                       <span>Cliquer pour ajouter</span>
@@ -677,10 +527,10 @@ export default function Dashboard({ selectPage, search, setSearch }: {
       <section className="dashboard-bottom-grid">
         <SectionCard title="Alertes actives" subtitle="Nécessitent votre attention" action={<span className="alert-count">4</span>}>
           <div className="alert-list">
-            <div className="alert-item alert-red"><AlertTriangle size={15} /><div><strong>42 impayés &gt; 30 jours</strong><span>Montant total : 1 860 000 FCFA</span><b onClick={() => selectPage('Paiements & Reçus')}>Voir impayés →</b></div></div>
-            <div className="alert-item alert-gold"><ClipboardList size={15} /><div><strong>7 dossiers à valider</strong><span>Inscriptions en attente depuis &gt; 48h</span><b onClick={() => selectPage('Inscriptions')}>Valider maintenant →</b></div></div>
-            <div className="alert-item alert-gold"><Users size={15} /><div><strong>Classe 5ème B — 38% absences</strong><span>Taux anormalement élevé ce matin</span><b onClick={() => selectPage('Absences & Présences')}>Voir la classe →</b></div></div>
-            <div className="alert-item alert-blue"><FileText size={15} /><div><strong>Bulletins T1 : 75% en attente</strong><span>935 bulletins non encore générés</span><b onClick={() => selectPage('Notes & Bulletins')}>Lancer génération →</b></div></div>
+            <div className="alert-item alert-red"><AlertTriangle size={15} /><div><strong>42 impayés &gt; 30 jours</strong><span>Montant total : 1 860 000 FCFA</span><b role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPage('Paiements & Reçus'); } }} onClick={() => selectPage('Paiements & Reçus')}>Voir impayés →</b></div></div>
+            <div className="alert-item alert-gold"><ClipboardList size={15} /><div><strong>7 dossiers à valider</strong><span>Inscriptions en attente depuis &gt; 48h</span><b role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPage('Inscriptions'); } }} onClick={() => selectPage('Inscriptions')}>Valider maintenant →</b></div></div>
+            <div className="alert-item alert-gold"><Users size={15} /><div><strong>Classe 5ème B — 38% absences</strong><span>Taux anormalement élevé ce matin</span><b role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPage('Absences & Présences'); } }} onClick={() => selectPage('Absences & Présences')}>Voir la classe →</b></div></div>
+            <div className="alert-item alert-blue"><FileText size={15} /><div><strong>Bulletins T1 : 75% en attente</strong><span>935 bulletins non encore générés</span><b role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPage('Notes & Bulletins'); } }} onClick={() => selectPage('Notes & Bulletins')}>Lancer génération →</b></div></div>
           </div>
         </SectionCard>
 
@@ -693,8 +543,8 @@ export default function Dashboard({ selectPage, search, setSearch }: {
       </section>
 
       {photoClass && (
-        <div className="modal-overlay" onClick={() => setPhotoClass(null)}>
-          <div className="modal-box" style={{ maxWidth: 400 }} onClick={(e) => e.stopPropagation()}>
+        <div className="modal-overlay" role="presentation" onClick={(e) => { if (e.target === e.currentTarget) setPhotoClass(null); }}>
+          <div className="modal-box" style={{ maxWidth: 400 }}>
             <div className="modal-header-row">
               <div>
                 <h3>Photo de classe — {photoClass}</h3>

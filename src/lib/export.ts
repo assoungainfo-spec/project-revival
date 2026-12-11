@@ -37,8 +37,12 @@ export function exportPDF<T>(
     { align: 'right' },
   );
 
+  let finalY = 28;
   autoTable(doc, {
     startY: 28,
+    didDrawPage: (data) => {
+      finalY = data.cursor?.y ?? finalY;
+    },
     head: [columns.map((c) => c.header)],
     body: rows.map((row) => columns.map((c) => String(c.accessor(row)))),
     theme: 'grid',
@@ -48,7 +52,6 @@ export function exportPDF<T>(
     margin: { left: 10, right: 10 },
   });
 
-  const finalY = (doc as unknown as { lastAutoTable: { finalY: number } }).lastAutoTable.finalY;
   doc.setFontSize(7);
   doc.setTextColor(150, 150, 150);
   doc.text(

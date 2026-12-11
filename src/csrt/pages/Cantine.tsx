@@ -2,14 +2,12 @@ import { useEffect, useState } from 'react';
 import {
   AlertTriangle,
   Apple,
-  CalendarDays,
   CheckCircle,
   ClipboardCheck,
   Download,
   ShoppingBasket,
   UtensilsCrossed,
   Users,
-  X,
 } from 'lucide-react';
 import { PageHeader, StatCard, SectionCard, Badge, Sparkline, Modal } from '@/csrt/components/shared';
 
@@ -79,11 +77,11 @@ export default function Cantine() {
   const lowStocks = stocks.filter((s) => s.status === 'warning' || s.status === 'urgent');
 
   const handleExport = () => {
-    import('@/lib/export').then(({ exportPDF }) => {
+    void import('@/lib/export').then(({ exportPDF }) => {
       exportPDF('cantine_repas_2026_2027', 'Cantine scolaire — 2026/2027', 'Inscriptions au repas du jour', [
         { header: 'Élève', accessor: (r: { name: string; class: string }) => r.name },
         { header: 'Classe', accessor: (r: { name: string; class: string }) => r.class },
-        { header: 'Statut', accessor: (r: { name: string; class: string }) => 'Inscrit' },
+        { header: 'Statut', accessor: () => 'Inscrit' },
       ], todayInscriptions);
     });
     setToast({ message: 'Export PDF généré.', type: 'success' });
@@ -238,26 +236,26 @@ export default function Cantine() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Jour</label>
-            <select value={menuForm.day} onChange={(e) => setMenuForm({ ...menuForm, day: e.target.value })}>
+            <label htmlFor="csrt-cantine-241">Jour</label>
+            <select id="csrt-cantine-241" value={menuForm.day} onChange={(e) => setMenuForm({ ...menuForm, day: e.target.value })}>
               {dayOptions.map((d) => <option key={d} value={d}>{d}</option>)}
             </select>
           </div>
           <div className="modal-field full">
-            <label>Plat principal</label>
-            <input type="text" value={menuForm.main} onChange={(e) => setMenuForm({ ...menuForm, main: e.target.value })} placeholder="ex: Riz au poulet" />
+            <label htmlFor="csrt-cantine-247">Plat principal</label>
+            <input id="csrt-cantine-247" type="text" value={menuForm.main} onChange={(e) => setMenuForm({ ...menuForm, main: e.target.value })} placeholder="ex: Riz au poulet" />
           </div>
           <div className="modal-field">
-            <label>Accompagnement</label>
-            <input type="text" value={menuForm.side} onChange={(e) => setMenuForm({ ...menuForm, side: e.target.value })} placeholder="ex: Haricots verts" />
+            <label htmlFor="csrt-cantine-251">Accompagnement</label>
+            <input id="csrt-cantine-251" type="text" value={menuForm.side} onChange={(e) => setMenuForm({ ...menuForm, side: e.target.value })} placeholder="ex: Haricots verts" />
           </div>
           <div className="modal-field">
-            <label>Légumes</label>
-            <input type="text" value={menuForm.veg} onChange={(e) => setMenuForm({ ...menuForm, veg: e.target.value })} placeholder="ex: Salade composée" />
+            <label htmlFor="csrt-cantine-255">Légumes</label>
+            <input id="csrt-cantine-255" type="text" value={menuForm.veg} onChange={(e) => setMenuForm({ ...menuForm, veg: e.target.value })} placeholder="ex: Salade composée" />
           </div>
           <div className="modal-field full">
-            <label>Dessert</label>
-            <input type="text" value={menuForm.dessert} onChange={(e) => setMenuForm({ ...menuForm, dessert: e.target.value })} placeholder="ex: Fruit frais" />
+            <label htmlFor="csrt-cantine-259">Dessert</label>
+            <input id="csrt-cantine-259" type="text" value={menuForm.dessert} onChange={(e) => setMenuForm({ ...menuForm, dessert: e.target.value })} placeholder="ex: Fruit frais" />
           </div>
         </div>
       </Modal>
@@ -311,15 +309,15 @@ export default function Cantine() {
       >
         <div className="modal-form-grid">
           <div className="modal-field full">
-            <label>Élève</label>
-            <select value={inscrireForm.student} onChange={(e) => setInscrireForm({ ...inscrireForm, student: e.target.value })}>
+            <label htmlFor="csrt-cantine-314">Élève</label>
+            <select id="csrt-cantine-314" value={inscrireForm.student} onChange={(e) => setInscrireForm({ ...inscrireForm, student: e.target.value })}>
               <option value="">Sélectionner un élève...</option>
               {allStudents.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
           <div className="modal-field full">
-            <label>Jour</label>
-            <select value={inscrireForm.day} onChange={(e) => setInscrireForm({ ...inscrireForm, day: e.target.value })}>
+            <label htmlFor="csrt-cantine-321">Jour</label>
+            <select id="csrt-cantine-321" value={inscrireForm.day} onChange={(e) => setInscrireForm({ ...inscrireForm, day: e.target.value })}>
               {dayOptions.map((d) => <option key={d} value={d}>{d}</option>)}
             </select>
           </div>
