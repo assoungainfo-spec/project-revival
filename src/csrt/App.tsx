@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
 import {
   Bell,
   BookOpen,
@@ -78,6 +79,7 @@ function App() {
   };
 
   const handleLogout = () => {
+    void supabase.auth.signOut();
     setCurrentRole(null);
     setLoggedIn(false);
     setActivePage('Tableau de bord');

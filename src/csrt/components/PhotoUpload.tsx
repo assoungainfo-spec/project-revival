@@ -39,7 +39,14 @@ export function PhotoUpload({
     setUploading(true);
 
     const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg';
-    const filePath = `${path}.${ext}`;
+    const { data: userData } = await supabase.auth.getUser();
+    if (!userData.user) {
+      setError('Veuillez vous reconnecter.');
+      setUploading(false);
+      return;
+    }
+    // Each user uploads into their own folder (required by storage rules).
+    const filePath = `${userData.user.id}/${path}.${ext}`;
 
     const { error: upErr } = await supabase.storage
       .from(bucket)

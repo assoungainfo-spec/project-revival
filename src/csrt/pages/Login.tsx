@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
 import {
   ArrowRight,
   BookOpen,
@@ -45,6 +46,7 @@ export default function Login({ onLogin }: { onLogin: (role: Role) => void }) {
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [creationMode, setCreationMode] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -58,17 +60,30 @@ export default function Login({ onLogin }: { onLogin: (role: Role) => void }) {
     }
     setError('');
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      onLogin(selectedRole);
-    }, 1100);
+    void signIn(selectedRole);
+  };
+
+  const signIn = async (role: Role) => {
+    const creds = { email: email.trim(), password };
+    const { error: authError } = creationMode
+      ? await supabase.auth.signUp({ ...creds, options: { emailRedirectTo: window.location.origin } })
+      : await supabase.auth.signInWithPassword(creds);
+    setLoading(false);
+    if (authError) {
+      setError(creationMode ? 'Impossible de créer le compte. Vérifiez l\'email et un mot de passe d\'au moins 6 caractères.' : 'Email ou mot de passe incorrect.');
+      return;
+    }
+    const { data } = await supabase.auth.getSession();
+    if (!data.session) {
+      setError('Compte créé. Confirmez votre adresse via l\'email reçu, puis connectez-vous.');
+      setCreationMode(false);
+      return;
+    }
+    onLogin(role);
   };
 
   const fillDemo = (role: Role) => {
     setSelectedRole(role);
-    const demoEmail = `${role.id}@csrt.cg`;
-    setEmail(demoEmail);
-    setPassword('csrt2026');
     setError('');
   };
 
@@ -246,7 +261,7 @@ export default function Login({ onLogin }: { onLogin: (role: Role) => void }) {
                 <label className="login-remember">
                   <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} /> <span>Se souvenir de moi</span>
                 </label>
-                <button type="button" className="login-forgot">Mot de passe oublié ?</button>
+                <button type="button" className="login-forgot" onClick={() => { setCreationMode(!creationMode); setError(''); }}>{creationMode ? 'J\'ai déjà un compte' : 'Créer un compte'}</button>
               </div>
 
               {error && <div className="login-error"><ShieldCheck size={16} /> {error}</div>}
@@ -255,7 +270,7 @@ export default function Login({ onLogin }: { onLogin: (role: Role) => void }) {
                 {loading ? (
                   <><span className="login-spinner" /> Authentification en cours...</>
                 ) : (
-                  <>Se connecter en tant que {selectedRole?.label ?? '...'} <ArrowRight size={18} /></>
+                  <>{creationMode ? 'Créer mon compte' : 'Se connecter'} en tant que {selectedRole?.label ?? '...'} <ArrowRight size={18} /></>
                 )}
               </button>
             </form>
