@@ -1,0 +1,9 @@
+[
+ {"capability":"code","source":"Bolt Vite React app (18 modules)","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"schema","source":"students, class_photos","outcome":"migrate","status":"done","next_action":"none"},
+ {"capability":"records","source":"Supabase tables (no export)","outcome":"migrate","status":"pending","next_action":"user exports CSV of students and class_photos"},
+ {"capability":"auth","source":"demo role login, no real accounts","outcome":"preserve demo login","status":"done","next_action":"none"},
+ {"capability":"uploaded files","source":"school-photos bucket","outcome":"private bucket + signed URLs","status":"pending","next_action":"user supplies photos if needed"},
+ {"capability":"pwa","source":"manifest + sw.js","outcome":"preserve","status":"done","next_action":"none"},
+ {"capability":"verification","source":"-","outcome":"browser check","status":"pending","next_action":"run"}
+]

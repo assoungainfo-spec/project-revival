@@ -45,3 +45,8 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## C.S.R.T. app (migrated from Bolt)
+- The app lives in src/csrt/ (App.tsx keeps its in-state page switcher, mounted by src/routes/index.tsx) to stay faithful to the source; split into routes only on request.
+- Custom styles are plain CSS in src/csrt.css, imported from src/styles.css.
+- Photos go to the private `school-photos` bucket; store long-lived signed URLs because workspace policy blocks public buckets.
