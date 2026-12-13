@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { lovable } from '@/integrations/lovable';
 import {
   ArrowRight,
   BookOpen,
@@ -80,6 +81,19 @@ export default function Login({ onLogin }: { onLogin: (role: Role) => void }) {
       return;
     }
     onLogin(role);
+  };
+
+  useEffect(() => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (session && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION')) onLogin(selectedRole ?? roles[0]!);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, [onLogin, selectedRole]);
+
+  const signInWithProvider = async (provider: 'google' | 'lovable') => {
+    setError('');
+    const result = await lovable.auth.signInWithOAuth(provider, { redirect_uri: window.location.origin });
+    if (result?.error) setError('Connexion impossible avec ce service. Réessayez.');
   };
 
   const fillDemo = (role: Role) => {
@@ -274,6 +288,18 @@ export default function Login({ onLogin }: { onLogin: (role: Role) => void }) {
                 )}
               </button>
             </form>
+
+            <div className="login-social">
+              <span className="login-social-sep">ou</span>
+              <button type="button" className="login-social-btn" onClick={() => void signInWithProvider('google')}>
+                <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.8c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.5 0 20.1 0 24s1 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
+                Continuer avec Google
+              </button>
+              <button type="button" className="login-social-btn" onClick={() => void signInWithProvider('lovable')}>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff4d6d" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3.1 4.5 6.9 4.5c2.1 0 3.7 1.2 5.1 3 1.4-1.8 3-3 5.1-3 3.8 0 6 3.9 4.5 7.3C19.5 16.4 12 21 12 21z"/></svg>
+                Continuer avec Lovable
+              </button>
+            </div>
 
             {/* Demo access */}
             <div className="login-demo">
