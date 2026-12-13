@@ -49,5 +49,5 @@ Common findings:
 ## C.S.R.T. app (migrated from Bolt)
 - The app lives in src/csrt/ (App.tsx keeps its in-state page switcher, mounted by src/routes/index.tsx) to stay faithful to the source; split into routes only on request.
 - Custom styles are plain CSS in src/csrt.css, imported from src/styles.css.
-- Students, class photos and photo files are readable only by signed-in users (email/password sign-in on the Login page).
+- Students, class photos and photo files are reachable only by users with the `staff` role in user_roles (has_role); the first account created gets staff automatically, because open sign-up alone is not a security boundary.
 - Photos go to the private `school-photos` bucket under a `<user id>/` folder (storage rules require it); store long-lived signed URLs because workspace policy blocks public buckets.
