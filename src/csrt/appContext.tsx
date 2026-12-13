@@ -12,11 +12,11 @@ export type SchoolIdentity = {
 const STORAGE_KEY = 'school-identity-v1';
 
 export const defaultSchoolIdentity: SchoolIdentity = {
-  name: import.meta.env.VITE_SCHOOL_NAME || 'Complexe Scolaire Renaissance de Tondo',
-  shortName: import.meta.env.VITE_SCHOOL_SHORT_NAME || 'C.S.R.T.',
-  location: import.meta.env.VITE_SCHOOL_LOCATION || 'Pointe-Noire, République du Congo',
-  logoUrl: import.meta.env.VITE_SCHOOL_LOGO_URL || '/photo_2026-09-18_05-59-50.jpg',
-  schoolYear: import.meta.env.VITE_SCHOOL_YEAR || '2026–2027',
+  name: import.meta.env['VITE_SCHOOL_NAME'] || 'Complexe Scolaire Renaissance de Tondo',
+  shortName: import.meta.env['VITE_SCHOOL_SHORT_NAME'] || 'C.S.R.T.',
+  location: import.meta.env['VITE_SCHOOL_LOCATION'] || 'Pointe-Noire, République du Congo',
+  logoUrl: import.meta.env['VITE_SCHOOL_LOGO_URL'] || '/photo_2026-09-18_05-59-50.jpg',
+  schoolYear: import.meta.env['VITE_SCHOOL_YEAR'] || '2026–2027',
 };
 
 type AppContextValue = {
